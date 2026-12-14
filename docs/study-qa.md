@@ -1,6 +1,6 @@
 # 동료평가 문답 자료 (스터디 자료)
 
-1번은 실험 상황을 몰라도 읽히도록 개념 위주로, 2번은 과제 목표별로 내 실습 근거와 함께 정리했다.
+1번은 실험 상황을 몰라도 읽히도록 개념 위주로, 2번은 과제 목표별로 내 실습 근거와 함께, 4번은 미션에서 쓴 명령어를 원래 뜻과 함께 정리했다.
 
 ## 1. 핵심 개념 9개
 
@@ -55,3 +55,67 @@
 
 - 숫자는 r=4, w=2, x=1을 더하고 소유자 · 그룹 · 기타 순서로 읽는다는 것만 기억하면 돼요.
 - 모르는 질문이 나오면 "제 실험에서는 이랬습니다" 하고 README의 출력 블록을 가리키면 돼요. 모든 출력이 직접 실행한 거라서 가장 강한 근거예요.
+## 4. 명령어 사전
+
+이름이 낯선 명령어는 대부분 영어 줄임말이다. 원래 뜻을 알면 하는 일이 바로 보인다.
+
+### 계정과 그룹
+
+| 명령 | 원래 뜻 | 하는 일 | 미션에서 쓴 예 |
+|---|---|---|---|
+| `whoami` | who am I | 지금 명령을 실행하는 계정 이름 | `whoami` → `devuser` |
+| `id` | identity | 계정 번호(uid), 기본 그룹(gid), 속한 그룹 전체 | `id devuser` |
+| `groups` | groups | 내가 속한 그룹 목록 | `groups` → `vomefall6468 sudo …` |
+| `useradd` | user add | 계정 만들기 (`-m` 집 폴더도 만들기, `-s` 쓸 셸 지정) | `sudo useradd -m -s /bin/bash devuser` |
+| `passwd` | password | 계정 비밀번호 정하기 | `sudo passwd devuser` |
+| `groupadd` | group add | 그룹 만들기 | `sudo groupadd devteam` |
+| `usermod` | user modify | 계정 정보 바꾸기 (`-aG` 기존 그룹은 두고(append) 그룹(Group) 추가) | `sudo usermod -aG devteam devuser` |
+| `gpasswd` | group password | 그룹 관리 도구 (`-d` 그룹에서 빼기(delete)) | `sudo gpasswd -d devuser2 devteam` |
+| `userdel` | user delete | 계정 지우기 (`-r` 집 폴더까지(remove)) | `sudo userdel -r devuser2` |
+| `groupdel` | group delete | 그룹 지우기 | `sudo groupdel bomiteam` |
+| `getent` | get entries | 시스템 명단에서 항목 꺼내 보기 (`passwd` 계정, `group` 그룹) | `getent group devteam` |
+| `chage` | change age | 비밀번호 기한 정보 (`-l` 목록 보기(list)) | `sudo chage -l guestuser` |
+
+### 계정 바꾸기와 관리자 권한
+
+| 명령 | 원래 뜻 | 하는 일 | 미션에서 쓴 예 |
+|---|---|---|---|
+| `su -` | switch user | 다른 계정으로 바꾸기. `-`는 새로 로그인한 것처럼 (집 폴더로 이동, 설정 새로) | `su - guestuser` |
+| `exit` | exit | 바꾼 계정에서 원래 계정으로 돌아오기 | `exit` |
+| `sudo` | superuser do | 이 명령 하나만 관리자(root) 권한으로 실행. 내 비밀번호를 넣음 | `sudo mkdir /srv/practice` |
+| `sudo -u 계정` | as user | 이 명령 하나만 다른 계정으로 실행 | `sudo -u devuser2 ls /srv/practice/shared` |
+| `sudo -v` | validate | 비밀번호를 미리 넣어 두기 | `sudo -v` |
+
+### 권한 보기와 바꾸기
+
+| 명령 | 원래 뜻 | 하는 일 | 미션에서 쓴 예 |
+|---|---|---|---|
+| `ls -l` | list, long | 파일 목록을 권한 · 소유자 · 그룹까지 자세히 | `ls -l read.txt` |
+| `ls -ld` | list, long, directory | 폴더 안이 아니라 **폴더 자체**의 권한 보기 | `ls -ld /srv/practice` |
+| `namei -l` | name i(node) | 경로를 한 칸씩 따라가며 폴더마다 권한 보기 | `namei -l /srv/practice/box/inside.txt` |
+| `chmod` | change mode | 권한 숫자 바꾸기 (`u+x`는 소유자(user)에게 x 추가) | `chmod 770 shared`, `chmod u+x run.sh` |
+| `chown` | change owner | 소유자(와 그룹) 바꾸기 | `sudo chown vomefall6468:vomefall6468 /srv/practice` |
+| `chgrp` | change group | 그룹만 바꾸기 | `sudo chgrp devteam /srv/practice/shared` |
+
+### 파일 다루기
+
+| 명령 | 원래 뜻 | 하는 일 | 미션에서 쓴 예 |
+|---|---|---|---|
+| `mkdir` | make directory | 폴더 만들기 | `mkdir box` |
+| `touch` | touch | 빈 파일 만들기 (있으면 시간만 갱신) | `touch memo2.txt` |
+| `echo … >` | echo | 글자를 파일에 쓰기 (`>` 덮어쓰기, `>>` 덧붙이기) | `echo hi > memo.txt` |
+| `cat` | concatenate | 파일 내용 보기 | `cat read.txt` |
+| `rm -f` | remove, force | 파일 지우기. `-f`는 묻지 않고 | `rm -f test.txt` |
+| `./파일` | 현재 폴더(.)의 파일 | 이 폴더에 있는 프로그램 실행 | `./run.sh` |
+| `#!/bin/bash` | shebang | 이 파일을 bash로 실행하라는 첫 줄 표시 | run.sh 첫 줄 |
+
+### 프로세스와 결과 확인
+
+| 명령 | 원래 뜻 | 하는 일 | 미션에서 쓴 예 |
+|---|---|---|---|
+| `sleep 300 &` | sleep | 300초 기다리는 프로세스. `&`는 뒤에서 돌리기 | `sleep 300 &` |
+| `ps -eo` | process status | 프로세스 목록. `-e` 전부(every), `-o` 보여 줄 칸 지정(output) | `ps -eo user:20,pid,comm` |
+| `grep` | global regular expression print | 출력에서 원하는 글자가 있는 줄만 고르기 | `… \| grep sleep` |
+| `kill` | kill | 프로세스 끝내기 신호 보내기 | `kill 12302` |
+| `echo $?` | 직전 종료 코드 | 바로 앞 명령의 결과 번호 (0 성공, 126 실행 권한 없음) | `echo $?` → `126` |
+| `lsb_release -a` | Linux Standard Base | 리눅스 배포판 버전 보기 | `lsb_release -a` |

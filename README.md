@@ -133,6 +133,74 @@
 
 </details>
 
+<details markdown="block">
+<summary markdown="span"><b>📚 명⁠령⁠어 사⁠전 (⁠원⁠래 뜻⁠과 함⁠께⁠)</b></summary>
+
+이⁠름⁠이 낯⁠선 명⁠령⁠어⁠는 대⁠부⁠분 영⁠어 줄⁠임⁠말⁠이⁠다⁠. 원⁠래 뜻⁠을 알⁠면 하⁠는 일⁠이 바⁠로 보⁠인⁠다⁠.
+
+#### 계⁠정⁠과 그⁠룹
+
+| 명⁠령 | 원⁠래 뜻 | 하⁠는 일 | 미⁠션⁠에⁠서 쓴 예 |
+|---|---|---|---|
+| `whoami` | who am I | 지⁠금 명⁠령⁠을 실⁠행⁠하⁠는 계⁠정 이⁠름 | `whoami` → `devuser` |
+| `id` | identity | 계⁠정 번⁠호⁠(uid), 기⁠본 그⁠룹⁠(gid), 속⁠한 그⁠룹 전⁠체 | `id devuser` |
+| `groups` | groups | 내⁠가 속⁠한 그⁠룹 목⁠록 | `groups` → `vomefall6468 sudo …` |
+| `useradd` | user add | 계⁠정 만⁠들⁠기 (`-m` 집 폴⁠더⁠도 만⁠들⁠기⁠, `-s` 쓸 셸 지⁠정⁠) | `sudo useradd -m -s /bin/bash devuser` |
+| `passwd` | password | 계⁠정 비⁠밀⁠번⁠호 정⁠하⁠기 | `sudo passwd devuser` |
+| `groupadd` | group add | 그⁠룹 만⁠들⁠기 | `sudo groupadd devteam` |
+| `usermod` | user modify | 계⁠정 정⁠보 바⁠꾸⁠기 (`-aG` 기⁠존 그⁠룹⁠은 두⁠고⁠(append) 그⁠룹⁠(Group) 추⁠가⁠) | `sudo usermod -aG devteam devuser` |
+| `gpasswd` | group password | 그⁠룹 관⁠리 도⁠구 (`-d` 그⁠룹⁠에⁠서 빼⁠기⁠(delete)) | `sudo gpasswd -d devuser2 devteam` |
+| `userdel` | user delete | 계⁠정 지⁠우⁠기 (`-r` 집 폴⁠더⁠까⁠지⁠(remove)) | `sudo userdel -r devuser2` |
+| `groupdel` | group delete | 그⁠룹 지⁠우⁠기 | `sudo groupdel bomiteam` |
+| `getent` | get entries | 시⁠스⁠템 명⁠단⁠에⁠서 항⁠목 꺼⁠내 보⁠기 (`passwd` 계⁠정⁠, `group` 그⁠룹⁠) | `getent group devteam` |
+| `chage` | change age | 비⁠밀⁠번⁠호 기⁠한 정⁠보 (`-l` 목⁠록 보⁠기⁠(list)) | `sudo chage -l guestuser` |
+
+#### 계⁠정 바⁠꾸⁠기⁠와 관⁠리⁠자 권⁠한
+
+| 명⁠령 | 원⁠래 뜻 | 하⁠는 일 | 미⁠션⁠에⁠서 쓴 예 |
+|---|---|---|---|
+| `su -` | switch user | 다⁠른 계⁠정⁠으⁠로 바⁠꾸⁠기⁠. `-`⁠는 새⁠로 로⁠그⁠인⁠한 것⁠처⁠럼 (⁠집 폴⁠더⁠로 이⁠동⁠, 설⁠정 새⁠로⁠) | `su - guestuser` |
+| `exit` | exit | 바⁠꾼 계⁠정⁠에⁠서 원⁠래 계⁠정⁠으⁠로 돌⁠아⁠오⁠기 | `exit` |
+| `sudo` | superuser do | 이 명⁠령 하⁠나⁠만 관⁠리⁠자⁠(root) 권⁠한⁠으⁠로 실⁠행⁠. 내 비⁠밀⁠번⁠호⁠를 넣⁠음 | `sudo mkdir /srv/practice` |
+| `sudo -u 계정` | as user | 이 명⁠령 하⁠나⁠만 다⁠른 계⁠정⁠으⁠로 실⁠행 | `sudo -u devuser2 ls /srv/practice/shared` |
+| `sudo -v` | validate | 비⁠밀⁠번⁠호⁠를 미⁠리 넣⁠어 두⁠기 | `sudo -v` |
+
+#### 권⁠한 보⁠기⁠와 바⁠꾸⁠기
+
+| 명⁠령 | 원⁠래 뜻 | 하⁠는 일 | 미⁠션⁠에⁠서 쓴 예 |
+|---|---|---|---|
+| `ls -l` | list, long | 파⁠일 목⁠록⁠을 권⁠한 · 소⁠유⁠자 · 그⁠룹⁠까⁠지 자⁠세⁠히 | `ls -l read.txt` |
+| `ls -ld` | list, long, directory | 폴⁠더 안⁠이 아⁠니⁠라 **폴⁠더 자⁠체**⁠의 권⁠한 보⁠기 | `ls -ld /srv/practice` |
+| `namei -l` | name i(node) | 경⁠로⁠를 한 칸⁠씩 따⁠라⁠가⁠며 폴⁠더⁠마⁠다 권⁠한 보⁠기 | `namei -l /srv/practice/box/inside.txt` |
+| `chmod` | change mode | 권⁠한 숫⁠자 바⁠꾸⁠기 (`u+x`⁠는 소⁠유⁠자⁠(user)⁠에⁠게 x 추⁠가⁠) | `chmod 770 shared`, `chmod u+x run.sh` |
+| `chown` | change owner | 소⁠유⁠자⁠(⁠와 그⁠룹⁠) 바⁠꾸⁠기 | `sudo chown vomefall6468:vomefall6468 /srv/practice` |
+| `chgrp` | change group | 그⁠룹⁠만 바⁠꾸⁠기 | `sudo chgrp devteam /srv/practice/shared` |
+
+#### 파⁠일 다⁠루⁠기
+
+| 명⁠령 | 원⁠래 뜻 | 하⁠는 일 | 미⁠션⁠에⁠서 쓴 예 |
+|---|---|---|---|
+| `mkdir` | make directory | 폴⁠더 만⁠들⁠기 | `mkdir box` |
+| `touch` | touch | 빈 파⁠일 만⁠들⁠기 (⁠있⁠으⁠면 시⁠간⁠만 갱⁠신⁠) | `touch memo2.txt` |
+| `echo … >` | echo | 글⁠자⁠를 파⁠일⁠에 쓰⁠기 (`>` 덮⁠어⁠쓰⁠기⁠, `>>` 덧⁠붙⁠이⁠기⁠) | `echo hi > memo.txt` |
+| `cat` | concatenate | 파⁠일 내⁠용 보⁠기 | `cat read.txt` |
+| `rm -f` | remove, force | 파⁠일 지⁠우⁠기⁠. `-f`⁠는 묻⁠지 않⁠고 | `rm -f test.txt` |
+| `./파일` | 현⁠재 폴⁠더⁠(.)⁠의 파⁠일 | 이 폴⁠더⁠에 있⁠는 프⁠로⁠그⁠램 실⁠행 | `./run.sh` |
+| `#!/bin/bash` | shebang | 이 파⁠일⁠을 bash⁠로 실⁠행⁠하⁠라⁠는 첫 줄 표⁠시 | run.sh 첫 줄 |
+
+#### 프⁠로⁠세⁠스⁠와 결⁠과 확⁠인
+
+| 명⁠령 | 원⁠래 뜻 | 하⁠는 일 | 미⁠션⁠에⁠서 쓴 예 |
+|---|---|---|---|
+| `sleep 300 &` | sleep | 300⁠초 기⁠다⁠리⁠는 프⁠로⁠세⁠스⁠. `&`⁠는 뒤⁠에⁠서 돌⁠리⁠기 | `sleep 300 &` |
+| `ps -eo` | process status | 프⁠로⁠세⁠스 목⁠록⁠. `-e` 전⁠부⁠(every), `-o` 보⁠여 줄 칸 지⁠정⁠(output) | `ps -eo user:20,pid,comm` |
+| `grep` | global regular expression print | 출⁠력⁠에⁠서 원⁠하⁠는 글⁠자⁠가 있⁠는 줄⁠만 고⁠르⁠기 | `… \| grep sleep` |
+| `kill` | kill | 프⁠로⁠세⁠스 끝⁠내⁠기 신⁠호 보⁠내⁠기 | `kill 12302` |
+| `echo $?` | 직⁠전 종⁠료 코⁠드 | 바⁠로 앞 명⁠령⁠의 결⁠과 번⁠호 (0 성⁠공⁠, 126 실⁠행 권⁠한 없⁠음⁠) | `echo $?` → `126` |
+| `lsb_release -a` | Linux Standard Base | 리⁠눅⁠스 배⁠포⁠판 버⁠전 보⁠기 | `lsb_release -a` |
+
+</details>
+
 
 ---
 
