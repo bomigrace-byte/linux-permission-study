@@ -9,7 +9,7 @@
 | devuser | /srv/practice | 됨 | `touch: cannot touch '/srv/practice/bonus_dev.txt': Permission denied` | 됨 |
 | devuser | /srv/practice/shared | 됨 | 됨 | 됨 |
 | guestuser | /srv/practice | 됨 | `touch: cannot touch '/srv/practice/bonus_guest.txt': Permission denied` | 됨 |
-| guestuser | /srv/practice/shared | `ls: cannot open directory '/srv/practice/shared': Permission denied` | `touch: setting times of '/srv/practice/shared/memo2.txt': Permission denied` | `-bash: cd: /srv/practice/shared: Permission denied` |
+| guestuser | /srv/practice/shared | `ls: cannot open directory '/srv/practice/shared': Permission denied` | `touch: setting times of '/srv/practice/shared/bonus_guest.txt': Permission denied` | `-bash: cd: /srv/practice/shared: Permission denied` |
 
 ## 실행 기록
 
@@ -61,11 +61,32 @@ guestuser@DESKTOP-ATKAH7S:/srv/practice$ ls /srv/practice/shared
 ls: cannot open directory '/srv/practice/shared': Permission denied
 ```
 
-shared 파일 만들기는 요구사항 3 실습 때 guestuser로 시도한 기록:
+guestuser로 shared에 파일 만들기 시도:
 
 ```
-guestuser@DESKTOP-ATKAH7S:~$ touch /srv/practice/shared/memo2.txt
-touch: setting times of '/srv/practice/shared/memo2.txt': Permission denied
+$ su - guestuser
+Password:
+guestuser@DESKTOP-ATKAH7S:~$ whoami
+guestuser
+guestuser@DESKTOP-ATKAH7S:~$ cd /srv/practice
+guestuser@DESKTOP-ATKAH7S:/srv/practice$ touch /srv/practice/shared/bonus_guest.txt
+touch: setting times of '/srv/practice/shared/bonus_guest.txt': Permission denied
+guestuser@DESKTOP-ATKAH7S:/srv/practice$ exit
+logout
+```
+
+거부 뒤 파일이 정말 생기지 않았는지 devuser로 확인 (bonus_guest.txt 없음):
+
+```
+$ su - devuser
+Password:
+devuser@DESKTOP-ATKAH7S:~$ ls -l /srv/practice/shared
+total 4
+-rw-rw-r-- 1 devuser      devuser      0 Dec 14 11:52 bonus_dev.txt
+-rw-r--r-- 1 vomefall6468 vomefall6468 0 Dec 14 11:48 bonus_me.txt
+-rw-rw-r-- 1 devuser      devuser      3 Dec 13 02:56 memo.txt
+devuser@DESKTOP-ATKAH7S:~$ exit
+logout
 ```
 
 ## 정리 (내 말로 쓰기)

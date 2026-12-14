@@ -13,6 +13,7 @@
 | devuser 그룹 소속 | `id devuser` | `groups=1004(devuser),1003(devteam)` → devteam 소속 |
 | guestuser 그룹 소속 | `id guestuser` | `groups=1002(guestuser)` → devteam 미소속 |
 | 계정 전환 확인 | `su - devuser` 후 `whoami` | devuser |
+| 계정 전환 확인 (그룹 밖) | `su - guestuser` 후 `whoami` | guestuser |
 | 읽기 전용 파일 1차 삭제 (폴더 755) | `chmod 444 test.txt`, `rm test.txt`, `ls -l test.txt` | 삭제됨 (`No such file or directory`) |
 | 읽기 전용 파일 2차 삭제 (폴더 555) | `chmod 555 /srv/practice`, `rm -f test.txt`, `ls -l test.txt` | `Permission denied`, 파일 남아 있음 |
 | 폴더 쓰기 권한 복구 | `chmod 755 /srv/practice`, `ls -ld /srv/practice` | `drwxr-xr-x` |
@@ -42,6 +43,10 @@ devuser@DESKTOP-ATKAH7S:~$ whoami
 devuser
 devuser@DESKTOP-ATKAH7S:~$ exit
 logout
+$ su - guestuser
+Password:
+guestuser@DESKTOP-ATKAH7S:~$ whoami
+guestuser
 ```
 
 실습 디렉토리 준비:
@@ -185,6 +190,8 @@ $ kill 12289
 $ sudo kill 12302
 [2]+  Terminated              sudo sleep 300
 ```
+
+`sudo sleep 300 &`를 실행했을 때 화면의 `[2] 12298`은 sudo 자신의 번호이고, ps에 보이는 `12302`는 sudo가 root 권한으로 띄운 sleep의 번호다. 그래서 kill 대상은 12302다.
 
 ### 차이와 sudo 사용 범위
 
