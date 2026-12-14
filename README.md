@@ -18,7 +18,11 @@
 
 </div>
 
+<div align="center">
+
 <br/>
+
+</div>
 
 <div align="center">
 
@@ -31,7 +35,13 @@
 
 </div>
 
+<div align="center">
+
 <br/>
+
+</div>
+
+<div align="center">
 
 <table>
 <tr>
@@ -52,6 +62,10 @@
 </td>
 </tr>
 </table>
+
+</div>
+
+<div align="center">
 
 <br/>
 
@@ -143,6 +157,8 @@
 
 `namei -l`⁠로 경⁠로⁠를 따⁠라⁠가⁠면 **어⁠디⁠서 막⁠혔⁠는⁠지** 한⁠눈⁠에 보⁠여⁠요⁠.
 
+</div>
+
 ```console
 $ namei -l /srv/practice/box/inside.txt
 f: /srv/practice/box/inside.txt
@@ -153,6 +169,8 @@ drw------- vomefall6468 vomefall6468 box            ← 여기만 x가 없다
                                      inside.txt - Permission denied
 ```
 
+<div align="center">
+
 > 💬 **내 점⁠검 절⁠차**<br/>
 > Permission denied⁠가 나⁠오⁠면<br/>
 > ① `ls -l`⁠로 파⁠일 권⁠한⁠을 보⁠고⁠,<br/>
@@ -161,6 +179,10 @@ drw------- vomefall6468 vomefall6468 box            ← 여기만 x가 없다
 ---
 
 ## ⚙️ 실⁠험 3 · 프⁠로⁠세⁠스⁠도 주⁠인⁠이 있⁠다
+
+</div>
+
+<div align="center">
 
 <table>
 <tr>
@@ -186,12 +208,18 @@ $ sudo kill 12302
 </tr>
 </table>
 
+</div>
+
+<div align="center">
+
 ---
 
 ## 👥 실⁠험 4 · 왜 사⁠람⁠마⁠다⁠가 아⁠니⁠라 그⁠룹⁠으⁠로 관⁠리⁠할⁠까⁠?
 
 새 팀⁠원 `devuser2`⁠를 만⁠들⁠고⁠,<br/>
 **폴⁠더 권⁠한⁠은 그⁠대⁠로 둔 채** 그⁠룹⁠에 넣⁠고 빼⁠기⁠만 했⁠어⁠요⁠.
+
+</div>
 
 ```console
 $ sudo useradd -m -s /bin/bash devuser2
@@ -207,6 +235,8 @@ uid=1003(devuser2) gid=1005(devuser2) groups=1005(devuser2)
 $ sudo -u devuser2 ls /srv/practice/shared
 ls: cannot open directory '/srv/practice/shared': Permission denied
 ```
+
+<div align="center">
 
 | 상⁠황 | 그⁠룹 없⁠이 | 그⁠룹⁠(devteam)⁠으⁠로 |
 |---|---|---|
@@ -251,6 +281,8 @@ ls: cannot open directory '/srv/practice/shared': Permission denied
 **그⁠룹 칸⁠은 "⁠내⁠가 속⁠한 아⁠무 그⁠룹⁠"⁠이 아⁠니⁠라⁠,<br/>그 폴⁠더⁠에 적⁠힌 그⁠룹 하⁠나⁠만** 뜻⁠해⁠요⁠.<br/>
 devuser⁠는 devteam 소⁠속⁠이⁠지⁠만⁠, `/srv/practice`⁠의 그⁠룹⁠은 devteam⁠이 아⁠니⁠에⁠요⁠.
 
+</div>
+
 ```console
 $ ls -ld /srv/practice
 drwxr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 12 01:30 /srv/practice
@@ -259,6 +291,8 @@ $ ls -ld /srv/practice/shared
 drwxrwx--- 2 vomefall6468 devteam 4096 Dec 13 02:53 /srv/practice/shared
                           ↑ 그룹: devteam
 ```
+
+<div align="center">
 
 | 폴⁠더 | 폴⁠더⁠에 적⁠힌 그⁠룹 | devuser⁠가 그 그⁠룹 소⁠속⁠? | devuser⁠가 검⁠사⁠받⁠는 칸 | 결⁠과 |
 |---|---|:---:|---|---|
@@ -304,6 +338,8 @@ drwxrwx--- 2 vomefall6468 devteam 4096 Dec 13 02:53 /srv/practice/shared
 
 ## 📁 저⁠장⁠소 구⁠조
 
+</div>
+
 ```
 .
 ├── docs/
@@ -315,9 +351,13 @@ drwxrwx--- 2 vomefall6468 devteam 4096 Dec 13 02:53 /srv/practice/shared
 └── README.md
 ```
 
+<div align="center">
+
 <br/>
 
 <img src="assets/footer.svg" alt="필요한 만큼만, 필요한 사람에게. 최소 권한 원칙" width="100%"/>
+
+</div>
 
 <div align="center">
 <sub>명⁠령⁠어⁠와 출⁠력⁠은 모⁠두<br/>실⁠제 실⁠습 환⁠경⁠(Ubuntu 26.04 · WSL2)⁠에⁠서 직⁠접 실⁠행⁠한 결⁠과⁠입⁠니⁠다⁠.</sub>
