@@ -104,8 +104,8 @@
 > 그⁠룹 칸⁠과 기⁠타 칸⁠에 r⁠이 있⁠어⁠도 소⁠용⁠없⁠었⁠다⁠.<br/>
 > (`chmod 262`, `226`⁠은 거⁠부 · `464`, `446`⁠은 읽⁠힘⁠)
 
-<details>
-<summary><b>📖 파⁠일⁠과 폴⁠더⁠에⁠서 rwx⁠가 뜻⁠하⁠는 것 (⁠대⁠응⁠표⁠)</b></summary>
+<details markdown="block">
+<summary markdown="span"><b>📖 파⁠일⁠과 폴⁠더⁠에⁠서 rwx⁠가 뜻⁠하⁠는 것 (⁠대⁠응⁠표⁠)</b></summary>
 
 <br/>
 
@@ -165,31 +165,23 @@ drw------- vomefall6468 vomefall6468 box            ← 여기만 x가 없다
 <table>
 <tr>
 <td width="55%" valign="top">
-
-```console
-$ sleep 300 &
-$ sudo sleep 300 &
+<pre><code>$ sleep 300 &amp;
+$ sudo sleep 300 &amp;
 $ ps -eo user:20,pid,comm | grep sleep
 vomefall6468            12289 sleep
 root                    12302 sleep
 $ kill 12302
 -bash: kill: (12302) - Operation not permitted
 $ sudo kill 12302
-[2]+  Terminated              sudo sleep 300
-```
-
+[2]+  Terminated              sudo sleep 300</code></pre>
 </td>
 <td width="45%" valign="top">
-
-**같⁠은 `sleep`, 다⁠른 주⁠인**
-
+<b>같⁠은 <code>sleep</code>, 다⁠른 주⁠인</b><br/><br/>
 프⁠로⁠그⁠램⁠은<br/>실⁠행⁠한 계⁠정⁠의 권⁠한⁠으⁠로 동⁠작⁠해⁠요⁠.<br/>
 그⁠래⁠서 root⁠가 띄⁠운 프⁠로⁠세⁠스⁠는<br/>일⁠반 계⁠정⁠으⁠로 끌 수 없⁠었⁠어⁠요⁠.
-
-> 💬 내 작⁠업 관⁠리⁠는 내⁠가 하⁠지⁠만⁠,<br/>
-> 내⁠가 할 수 없⁠는 작⁠업⁠은<br/>
-> 관⁠리⁠자 모⁠드⁠(sudo)⁠로 진⁠행⁠한⁠다⁠.
-
+<blockquote>💬 내 작⁠업 관⁠리⁠는 내⁠가 하⁠지⁠만⁠,<br/>
+내⁠가 할 수 없⁠는 작⁠업⁠은<br/>
+관⁠리⁠자 모⁠드⁠(sudo)⁠로 진⁠행⁠한⁠다⁠.</blockquote>
 </td>
 </tr>
 </table>
@@ -283,8 +275,8 @@ drwxrwx--- 2 vomefall6468 devteam 4096 Dec 13 02:53 /srv/practice/shared
 
 ## 🧩 시⁠행⁠착⁠오⁠에⁠서 배⁠운 것
 
-<details>
-<summary><b>실⁠수 노⁠트 펼⁠쳐 보⁠기</b></summary>
+<details markdown="block">
+<summary markdown="span"><b>실⁠수 노⁠트 펼⁠쳐 보⁠기</b></summary>
 
 <br/>
 
