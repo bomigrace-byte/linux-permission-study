@@ -37,7 +37,7 @@
 <td width="33%" align="center" valign="top">
 <h3>👥</h3>
 <b>계⁠정⁠과 그⁠룹 설⁠계</b><br/><br/>
-팀⁠원 <code>devuser</code>, 외⁠부⁠인 <code>guestuser</code>,<br/>팀 그⁠룹 <code>devteam</code>⁠을 만⁠들⁠고<br/>소⁠속⁠을 <code>id</code>⁠로 검⁠증
+팀⁠원 <code>devuser</code>, 외⁠부⁠인 <code>guestuser</code>,<br/>팀 그⁠룹 <code>devteam</code>⁠을 만⁠들⁠고<br/>소⁠속⁠을 <code>id</code>⁠로 검⁠증<br/><br/>새 팀⁠원⁠도 폴⁠더 권⁠한⁠은 그⁠대⁠로⁠,<br/>그⁠룹 명⁠단⁠에 <b>한 줄⁠로</b> 넣⁠고 빼⁠기
 </td>
 <td width="33%" align="center" valign="top">
 <h3>🔍</h3>
@@ -66,6 +66,7 @@
 | 4️⃣ | 거⁠부 재⁠현⁠과 복⁠구 | 읽⁠기 · 실⁠행 · 진⁠입 거⁠부⁠를 일⁠부⁠러 만⁠들⁠고 고⁠치⁠기 | ✅ |
 | 5️⃣ | 프⁠로⁠세⁠스 계⁠정 | 내 `sleep`⁠과 `sudo sleep`⁠의 주⁠인 비⁠교 | ✅ |
 | 6️⃣ | 체⁠크⁠리⁠스⁠트 | 항⁠목 · 명⁠령⁠어 · 결⁠과 3⁠열 표⁠로 정⁠리 | ✅ |
+| ➕ | 그⁠룹 운⁠영 효⁠과 | 새 팀⁠원⁠을 그⁠룹⁠에 넣⁠고 빼⁠기⁠만 해⁠서 접⁠근⁠이 바⁠뀌⁠는⁠지 확⁠인 | ✅ |
 | ⭐ | 보⁠너⁠스 | 3⁠개 계⁠정 × 2⁠개 폴⁠더 접⁠근 범⁠위 표 | ✅ |
 
 ---
@@ -172,6 +173,48 @@ $ sudo kill 12302
 </td>
 </tr>
 </table>
+
+---
+
+## 👥 실⁠험 4 · 왜 사⁠람⁠마⁠다⁠가 아⁠니⁠라 그⁠룹⁠으⁠로 관⁠리⁠할⁠까⁠?
+
+새 팀⁠원 `devuser2`⁠를 만⁠들⁠고⁠,<br/>
+**폴⁠더 권⁠한⁠은 그⁠대⁠로 둔 채** 그⁠룹⁠에 넣⁠고 빼⁠기⁠만 했⁠어⁠요⁠.
+
+```console
+$ sudo useradd -m -s /bin/bash devuser2
+$ sudo usermod -aG devteam devuser2
+$ id devuser2
+uid=1003(devuser2) gid=1005(devuser2) groups=1005(devuser2),1003(devteam)
+$ sudo -u devuser2 ls /srv/practice/shared
+bonus_dev.txt  bonus_me.txt  memo.txt
+$ sudo gpasswd -d devuser2 devteam
+Removing user devuser2 from group devteam
+$ id devuser2
+uid=1003(devuser2) gid=1005(devuser2) groups=1005(devuser2)
+$ sudo -u devuser2 ls /srv/practice/shared
+ls: cannot open directory '/srv/practice/shared': Permission denied
+```
+
+| 상⁠황 | 그⁠룹 없⁠이 | 그⁠룹⁠(devteam)⁠으⁠로 |
+|---|---|---|
+| 팀⁠원 여⁠러 명⁠에⁠게 쓰⁠기 허⁠용 | 주⁠인⁠은 1⁠명⁠뿐⁠이⁠라 기⁠타 칸⁠을 열⁠어⁠야 함 (777) → guestuser⁠도 들⁠어⁠옴 | 그⁠룹 칸⁠만 열⁠기 (770), 외⁠부⁠인⁠은 기⁠타 칸 0⁠으⁠로 막⁠힘 |
+| 새 팀⁠원 합⁠류 | 폴⁠더 권⁠한⁠을 다⁠시 `chmod` | `sudo usermod -aG devteam 이름` 한 줄 |
+| 팀⁠원 탈⁠퇴 | 폴⁠더 권⁠한⁠을 다⁠시 `chmod` | `sudo gpasswd -d 이름 devteam` 한 줄 |
+| 10⁠명⁠, 100⁠명⁠으⁠로 증⁠가 | 사⁠람⁠이 바⁠뀔 때⁠마⁠다 폴⁠더 권⁠한 수⁠정⁠, 실⁠수 위⁠험 증⁠가 | 폴⁠더 권⁠한 770 고⁠정⁠, 그⁠룹 명⁠단⁠만 관⁠리 |
+
+> 💬 **내 정⁠리**<br/>
+> 그⁠룹⁠이 없⁠으⁠면 팀⁠원 여⁠러 명⁠에⁠게 쓰⁠기⁠를 주⁠려⁠면<br/>
+> 기⁠타 칸⁠을 열⁠어⁠야 하⁠고⁠,<br/>
+> 그⁠러⁠면 guestuser 같⁠은 기⁠타 사⁠용⁠자⁠도 들⁠어⁠올 수 있⁠다⁠.<br/>
+>
+> 그⁠룹⁠이 있⁠으⁠면 새 팀⁠원⁠이 와⁠도<br/>
+> 폴⁠더 권⁠한⁠은 770 그⁠대⁠로 두⁠고⁠,<br/>
+> `usermod -aG` 명⁠령 하⁠나⁠로 끝⁠난⁠다⁠.<br/>
+>
+> 팀⁠원⁠이 10⁠명⁠, 100⁠명⁠으⁠로 늘⁠어⁠나⁠면<br/>
+> 그⁠룹 없⁠이⁠는 폴⁠더 권⁠한⁠을 계⁠속 바⁠꿔⁠야 하⁠지⁠만⁠,<br/>
+> 그⁠룹⁠이 있⁠으⁠면 **그⁠룹 명⁠단⁠만** 관⁠리⁠하⁠면 된⁠다⁠.
 
 ---
 

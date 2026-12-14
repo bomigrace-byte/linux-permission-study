@@ -20,6 +20,7 @@
 | 공유 디렉토리 권한 | `ls -ld /srv/practice/shared` | `drwxrwx--- vomefall6468 devteam` (770) |
 | 공유 디렉토리 devuser 접근 | `su - devuser` 후 `cd`, `echo hi > memo.txt`, `cat`, `ls -l` | 진입, 쓰기, 읽기, 목록 모두 성공 |
 | 공유 디렉토리 guestuser 접근 | `su - guestuser` 후 `ls`, `cd`, `touch` | 세 가지 모두 `Permission denied` |
+| 새 팀원 그룹 추가와 제거 | `usermod -aG devteam devuser2`, `gpasswd -d devuser2 devteam`, `sudo -u devuser2 ls` | 추가 직후 목록 보임, 제거 직후 `Permission denied` (폴더 권한 770 그대로) |
 | 프로세스 실행 계정 | `ps -eo user:20,pid,comm \| grep sleep` | 내 sleep은 vomefall6468, sudo sleep은 root |
 | root 프로세스 kill 시도 | `kill 12302` (sudo 없이) | `Operation not permitted` |
 
@@ -171,6 +172,38 @@ total 4
 ### 어느 자리가 거부를 만들었나
 
 guestuser는 770 중 0에 해당되는 기타 사용자라서 막혔다.
+
+### 그룹으로 관리하는 이유: 계정이 늘어날 때
+
+새 팀원 devuser2를 만들어, 폴더 권한은 그대로 둔 채 devteam에 넣고 빼기만 해 봤다.
+
+```
+$ sudo useradd -m -s /bin/bash devuser2
+$ sudo usermod -aG devteam devuser2
+$ id devuser2
+uid=1003(devuser2) gid=1005(devuser2) groups=1005(devuser2),1003(devteam)
+$ sudo -u devuser2 ls /srv/practice/shared
+bonus_dev.txt  bonus_me.txt  memo.txt
+$ sudo gpasswd -d devuser2 devteam
+Removing user devuser2 from group devteam
+$ id devuser2
+uid=1003(devuser2) gid=1005(devuser2) groups=1005(devuser2)
+$ sudo -u devuser2 ls /srv/practice/shared
+ls: cannot open directory '/srv/practice/shared': Permission denied
+```
+
+그룹에 넣자마자 shared 목록이 보였고, 빼자마자 `Permission denied`로 막혔다. 그 사이 `/srv/practice/shared`의 권한(770)은 한 번도 바꾸지 않았다. (실험 뒤 `sudo userdel -r devuser2`로 정리)
+
+| 상황 | 그룹 없이 | 그룹(devteam)으로 |
+|---|---|---|
+| 팀원 여러 명에게 쓰기 허용 | 주인은 1명뿐이라 기타 칸을 열어야 함 (777) → guestuser도 들어옴 | 그룹 칸만 열기 (770), 외부인은 기타 칸 0으로 막힘 |
+| 새 팀원 합류 | 폴더 권한을 다시 `chmod` | `sudo usermod -aG devteam 이름` 한 줄 |
+| 팀원 탈퇴 | 폴더 권한을 다시 `chmod` | `sudo gpasswd -d 이름 devteam` 한 줄 |
+| 10명, 100명으로 증가 | 사람이 바뀔 때마다 폴더 권한 수정, 실수 위험 증가 | 폴더 권한 770 고정, 그룹 명단만 관리 |
+
+- 그룹이 없으면 팀원 여러 명에게 쓰기를 주려면 기타 칸을 열어야 하고, 그러면 guestuser 같은 기타 사용자도 들어올 수 있다.
+- 그룹이 있으면 새 팀원이 와도 폴더 권한은 770 그대로 두고, `usermod -aG` 명령 하나로 끝난다.
+- 팀원이 10명, 100명으로 늘어나면 그룹 없이는 폴더 권한을 계속 바꿔야 하지만, 그룹이 있으면 그룹 명단만 관리하면 된다.
 
 ## 요구사항 5. 프로세스 실행 계정 확인
 
