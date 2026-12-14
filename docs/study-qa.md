@@ -115,7 +115,7 @@
 |---|---|---|---|
 | `sleep 300 &` | sleep | 300초 기다리는 프로세스. `&`는 뒤에서 돌리기 | `sleep 300 &` |
 | `ps -eo` | process status | 프로세스 목록. `-e` 전부(every), `-o` 보여 줄 칸 지정(output) | `ps -eo user:20,pid,comm` |
-| `grep` | global regular expression print | 출력에서 원하는 글자가 있는 줄만 고르기 | `… \| grep sleep` |
+| `grep` | global regular expression print | 출력에서 원하는 글자가 있는 줄만 고르기 | `grep sleep` (ps 결과 뒤에 붙여서) |
 | `kill` | kill | 프로세스 끝내기 신호 보내기 | `kill 12302` |
 | `echo $?` | 직전 종료 코드 | 바로 앞 명령의 결과 번호 (0 성공, 126 실행 권한 없음) | `echo $?` → `126` |
 | `lsb_release -a` | Linux Standard Base | 리눅스 배포판 버전 보기 | `lsb_release -a` |

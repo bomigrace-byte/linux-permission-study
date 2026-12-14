@@ -194,7 +194,7 @@
 |---|---|---|---|
 | `sleep 300 &` | sleep | 300⁠초 기⁠다⁠리⁠는 프⁠로⁠세⁠스⁠. `&`⁠는 뒤⁠에⁠서 돌⁠리⁠기 | `sleep 300 &` |
 | `ps -eo` | process status | 프⁠로⁠세⁠스 목⁠록⁠. `-e` 전⁠부⁠(every), `-o` 보⁠여 줄 칸 지⁠정⁠(output) | `ps -eo user:20,pid,comm` |
-| `grep` | global regular expression print | 출⁠력⁠에⁠서 원⁠하⁠는 글⁠자⁠가 있⁠는 줄⁠만 고⁠르⁠기 | `… \| grep sleep` |
+| `grep` | global regular expression print | 출⁠력⁠에⁠서 원⁠하⁠는 글⁠자⁠가 있⁠는 줄⁠만 고⁠르⁠기 | `grep sleep` (ps 결⁠과 뒤⁠에 붙⁠여⁠서⁠) |
 | `kill` | kill | 프⁠로⁠세⁠스 끝⁠내⁠기 신⁠호 보⁠내⁠기 | `kill 12302` |
 | `echo $?` | 직⁠전 종⁠료 코⁠드 | 바⁠로 앞 명⁠령⁠의 결⁠과 번⁠호 (0 성⁠공⁠, 126 실⁠행 권⁠한 없⁠음⁠) | `echo $?` → `126` |
 | `lsb_release -a` | Linux Standard Base | 리⁠눅⁠스 배⁠포⁠판 버⁠전 보⁠기 | `lsb_release -a` |
