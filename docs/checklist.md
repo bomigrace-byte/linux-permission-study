@@ -11,7 +11,9 @@
 | 작업 계정이 일반 계정인지 | `whoami`, `groups` | vomefall6468, sudo 그룹 소속 (root 아님) |
 | 실습 디렉토리 소유자 | `ls -ld /srv/practice` | `drwxr-xr-x vomefall6468 vomefall6468` |
 | devuser 그룹 소속 | `id devuser` | `groups=1004(devuser),1003(devteam)` → devteam 소속 |
-| guestuser 그룹 소속 | `id guestuser` | `groups=1002(guestuser)` → devteam 미소속 |
+| guestuser 생성 | `sudo useradd -m -s /bin/bash guestuser`, `sudo passwd guestuser` | `passwd: password updated successfully` |
+| guestuser 그룹 소속 | `id guestuser` | `groups=1005(guestuser)` → devteam 미소속 |
+| devteam 그룹 id와 구성원 | `getent group devteam` | `devteam:x:1003:devuser` → 그룹 id 1003, 구성원 devuser |
 | 계정 전환 확인 | `su - devuser` 후 `whoami` | devuser |
 | 계정 전환 확인 (그룹 밖) | `su - guestuser` 후 `whoami` | guestuser |
 | 읽기 전용 파일 1차 삭제 (폴더 755) | `chmod 444 test.txt`, `rm test.txt`, `ls -l test.txt` | 삭제됨 (`No such file or directory`) |
@@ -26,6 +28,8 @@
 
 ## 요구사항 1. 계정과 그룹 생성
 
+### devteam 그룹과 devuser (그룹 안)
+
 ```
 $ sudo groupadd devteam
 $ sudo useradd -m -s /bin/bash devuser
@@ -36,19 +40,47 @@ passwd: password updated successfully
 $ sudo usermod -aG devteam devuser
 $ id devuser
 uid=1002(devuser) gid=1004(devuser) groups=1004(devuser),1003(devteam)
-$ id guestuser
-uid=1001(guestuser) gid=1002(guestuser) groups=1002(guestuser)
 $ su - devuser
 Password:
 devuser@DESKTOP-ATKAH7S:~$ whoami
 devuser
 devuser@DESKTOP-ATKAH7S:~$ exit
 logout
+```
+
+### guestuser (그룹 밖) 생성과 id 확인
+
+처음 만든 guestuser는 생성 출력을 남기지 못해서, 2026-12-14에 지우고 같은 이름으로 다시 만들며 기록했다. guestuser는 거부만 당해 만든 파일이 없어서 다시 만들어도 실습 결과에 영향이 없다.
+
+```
+$ sudo userdel -r guestuser
+userdel: guestuser mail spool (/var/mail/guestuser) not found
+$ sudo useradd -m -s /bin/bash guestuser
+$ sudo passwd guestuser
+New password:
+Retype new password:
+passwd: password updated successfully
+$ id guestuser
+uid=1003(guestuser) gid=1005(guestuser) groups=1005(guestuser)
 $ su - guestuser
 Password:
+(로그인 안내문 생략)
 guestuser@DESKTOP-ATKAH7S:~$ whoami
 guestuser
+guestuser@DESKTOP-ATKAH7S:~$ ls /srv/practice/shared
+ls: cannot open directory '/srv/practice/shared': Permission denied
+guestuser@DESKTOP-ATKAH7S:~$ exit
+logout
 ```
+
+### devteam 그룹 id 확인
+
+```
+$ getent group devteam
+devteam:x:1003:devuser
+```
+
+그룹 id는 1003이고, 구성원은 devuser 하나다. guestuser는 목록에 없다.
 
 실습 디렉토리 준비:
 
