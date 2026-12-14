@@ -1,0 +1,193 @@
+# 계정과 권한 점검 체크리스트
+
+- 환경: Windows WSL2, Ubuntu 26.04.1 LTS
+- 작업 계정: vomefall6468 (sudo 그룹 소속 일반 계정)
+- 실습 디렉토리: /srv/practice
+
+## 점검표
+
+| 항목 | 확인 명령어 | 결과 |
+|---|---|---|
+| 작업 계정이 일반 계정인지 | `whoami`, `groups` | vomefall6468, sudo 그룹 소속 (root 아님) |
+| 실습 디렉토리 소유자 | `ls -ld /srv/practice` | `drwxr-xr-x vomefall6468 vomefall6468` |
+| devuser 그룹 소속 | `id devuser` | `groups=1004(devuser),1003(devteam)` → devteam 소속 |
+| guestuser 그룹 소속 | `id guestuser` | `groups=1002(guestuser)` → devteam 미소속 |
+| 계정 전환 확인 | `su - devuser` 후 `whoami` | devuser |
+| 읽기 전용 파일 1차 삭제 (폴더 755) | `chmod 444 test.txt`, `rm test.txt`, `ls -l test.txt` | 삭제됨 (`No such file or directory`) |
+| 읽기 전용 파일 2차 삭제 (폴더 555) | `chmod 555 /srv/practice`, `rm -f test.txt`, `ls -l test.txt` | `Permission denied`, 파일 남아 있음 |
+| 폴더 쓰기 권한 복구 | `chmod 755 /srv/practice`, `ls -ld /srv/practice` | `drwxr-xr-x` |
+| 공유 디렉토리 권한 | `ls -ld /srv/practice/shared` | `drwxrwx--- vomefall6468 devteam` (770) |
+| 공유 디렉토리 devuser 접근 | `su - devuser` 후 `cd`, `echo hi > memo.txt`, `cat`, `ls -l` | 진입, 쓰기, 읽기, 목록 모두 성공 |
+| 공유 디렉토리 guestuser 접근 | `su - guestuser` 후 `ls`, `cd`, `touch` | 세 가지 모두 `Permission denied` |
+| 프로세스 실행 계정 | `ps -eo user:20,pid,comm \| grep sleep` | 내 sleep은 vomefall6468, sudo sleep은 root |
+| root 프로세스 kill 시도 | `kill 12302` (sudo 없이) | `Operation not permitted` |
+
+## 요구사항 1. 계정과 그룹 생성
+
+```
+$ sudo groupadd devteam
+$ sudo useradd -m -s /bin/bash devuser
+$ sudo passwd devuser
+New password:
+Retype new password:
+passwd: password updated successfully
+$ sudo usermod -aG devteam devuser
+$ id devuser
+uid=1002(devuser) gid=1004(devuser) groups=1004(devuser),1003(devteam)
+$ id guestuser
+uid=1001(guestuser) gid=1002(guestuser) groups=1002(guestuser)
+$ su - devuser
+Password:
+devuser@DESKTOP-ATKAH7S:~$ whoami
+devuser
+devuser@DESKTOP-ATKAH7S:~$ exit
+logout
+```
+
+실습 디렉토리 준비:
+
+```
+$ sudo mkdir /srv/practice
+$ sudo chown vomefall6468:vomefall6468 /srv/practice
+$ ls -ld /srv/practice
+drwxr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 12 00:49 /srv/practice
+```
+
+## 요구사항 2. 읽기 전용 파일 삭제 실험
+
+| 시도 | 결과 |
+|---|---|
+| 실습 디렉토리에 읽기 전용 파일을 만들고 삭제해 본다 | write-protected 확인 질문에 y 입력 후 삭제됨. `ls -l test.txt` → `No such file or directory` |
+| 같은 이름의 읽기 전용 파일을 다시 만들고, 디렉토리의 쓰기 권한을 제거한 뒤 삭제해 본다 | `rm: cannot remove 'test.txt': Permission denied`. 파일이 그대로 남아 있음 |
+
+첫 번째 시도 (폴더 755):
+
+```
+$ cd /srv/practice
+$ echo hello > test.txt
+$ chmod 444 test.txt
+$ ls -l test.txt
+-r--r--r-- 1 vomefall6468 vomefall6468 6 Dec 12 01:18 test.txt
+$ rm test.txt
+rm: remove write-protected regular file 'test.txt'? y
+$ ls -l test.txt
+ls: cannot access 'test.txt': No such file or directory
+```
+
+두 번째 시도 (폴더 555):
+
+```
+$ echo hello > test.txt
+$ chmod 444 test.txt
+$ chmod 555 /srv/practice
+$ ls -ld /srv/practice
+dr-xr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 12 01:20 /srv/practice
+$ rm -f test.txt
+rm: cannot remove 'test.txt': Permission denied
+$ ls -l test.txt
+-r--r--r-- 1 vomefall6468 vomefall6468 6 Dec 12 01:20 test.txt
+$ chmod 755 /srv/practice
+$ ls -ld /srv/practice
+drwxr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 12 01:30 /srv/practice
+```
+
+### 두 시도의 결과가 달랐던 이유
+
+두 번 다 파일 권한은 444로 같았다. 폴더가 755일 때는 파일이 지워졌고, 폴더를 555로 바꾼 뒤에는 rm이 Permission denied로 거부됐다. 차이는 디렉터리 소유자의 쓰기(w) 권한이 빠졌다는 점뿐이었다. 파일을 지우는 건 폴더의 목록표를 고치는 것이므로, 파일 삭제 가능 여부는 파일 권한이 아니라 폴더의 w 권한이 결정한다. 첫 번째 시도의 write-protected 질문은 확인만 했을 뿐 삭제를 막지는 않았다.
+
+### rwx 권한 대응표
+
+| 대상 | r로 할 수 있던 것 | w로 할 수 있던 것 | x로 할 수 있던 것 | 숫자 표기 |
+|---|---|---|---|---|
+| 파일 | 내용 읽기 (`cat read.txt`) | 내용 추가 (`echo more >> read.txt`) | 파일 실행 (`./run.sh`) | 444 |
+| 디렉토리 | 폴더 안 목록 읽기 (`ls`) | 안의 파일 삭제, 즉 폴더 목록 변경 (`rm`) | 폴더로 이동, 폴더 안 파일에 접근 (`cd box`, `cat box/inside.txt`) | 555 |
+
+파일 w 확인:
+
+```
+$ chmod 444 read.txt
+$ echo more >> read.txt
+-bash: read.txt: Permission denied
+$ chmod 644 read.txt
+$ echo more >> read.txt
+$ cat read.txt
+secret
+more
+```
+
+## 요구사항 3. 공유 디렉토리 그룹 경계
+
+```
+$ mkdir /srv/practice/shared
+$ sudo chgrp devteam /srv/practice/shared
+$ chmod 770 /srv/practice/shared
+$ ls -ld /srv/practice/shared
+drwxrwx--- 2 vomefall6468 devteam 4096 Dec 13 02:53 /srv/practice/shared
+```
+
+그룹 소속 계정(devuser) 접근 성공:
+
+```
+$ su - devuser
+devuser@DESKTOP-ATKAH7S:~$ cd /srv/practice/shared
+devuser@DESKTOP-ATKAH7S:/srv/practice/shared$ echo hi > memo.txt
+devuser@DESKTOP-ATKAH7S:/srv/practice/shared$ cat memo.txt
+hi
+devuser@DESKTOP-ATKAH7S:/srv/practice/shared$ ls -l
+total 4
+-rw-rw-r-- 1 devuser devuser 3 Dec 13 02:56 memo.txt
+devuser@DESKTOP-ATKAH7S:/srv/practice/shared$ exit
+logout
+```
+
+그룹 밖 계정(guestuser) 접근 거부:
+
+```
+$ su - guestuser
+guestuser@DESKTOP-ATKAH7S:~$ ls /srv/practice/shared
+ls: cannot open directory '/srv/practice/shared': Permission denied
+guestuser@DESKTOP-ATKAH7S:~$ cd /srv/practice/shared
+-bash: cd: /srv/practice/shared: Permission denied
+guestuser@DESKTOP-ATKAH7S:~$ touch /srv/practice/shared/memo2.txt
+touch: setting times of '/srv/practice/shared/memo2.txt': Permission denied
+guestuser@DESKTOP-ATKAH7S:~$ exit
+logout
+```
+
+거부 뒤 파일이 생기지 않았는지 devuser로 확인:
+
+```
+$ su - devuser
+devuser@DESKTOP-ATKAH7S:~$ ls -l /srv/practice/shared
+total 4
+-rw-rw-r-- 1 devuser devuser 3 Dec 13 02:56 memo.txt
+```
+
+### 어느 자리가 거부를 만들었나
+
+guestuser는 770 중 0에 해당되는 기타 사용자라서 막혔다.
+
+## 요구사항 5. 프로세스 실행 계정 확인
+
+```
+$ sleep 300 &
+[1] 12289
+$ sudo -v
+$ sudo sleep 300 &
+[2] 12298
+$ ps -eo user:20,pid,comm | grep sleep
+vomefall6468            12289 sleep
+root                    12302 sleep
+$ kill 12302
+-bash: kill: (12302) - Operation not permitted
+$ kill 12289
+[1]-  Terminated              sleep 300
+$ sudo kill 12302
+[2]+  Terminated              sudo sleep 300
+```
+
+### 차이와 sudo 사용 범위
+
+난 일반 계정인데 관리자인 root가 실행한 프로세스는 끌 수가 없다. sudo는 일시적으로 관리자 권한을 주기 때문에, sudo kill로는 root의 프로세스를 끌 수 있었다.
+
+내 작업 관리는 내가 하지만, 내가 할 수 없는 작업은 관리자 모드(sudo)로 진행한다. 이번 미션에서 sudo를 쓴 곳은 /srv에 폴더 만들기와 chown, 계정과 그룹 만들기, chgrp devteam, root 프로세스 kill이다.
