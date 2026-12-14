@@ -16,6 +16,7 @@
 <a href="docs/bonus.md"><img src="https://img.shields.io/badge/⭐_보너스_접근_범위-보기-8957e5?style=for-the-badge" alt="보너스"/></a>
 <a href="docs/my-words.md"><img src="https://img.shields.io/badge/🧠_내_말로_정리한_핵심-보기-1f6feb?style=for-the-badge" alt="내 말로 정리한 핵심"/></a>
 <a href="docs/study-qa.md"><img src="https://img.shields.io/badge/🎤_동료평가_문답-보기-d29922?style=for-the-badge" alt="동료평가 문답"/></a>
+<a href="https://bomigrace-byte.github.io/linux-permission-study/slides/"><img src="https://img.shields.io/badge/📽️_발표_슬라이드-보기-12172A?style=for-the-badge" alt="발표 슬라이드"/></a>
 
 </div>
 
@@ -63,6 +64,19 @@
 </td>
 </tr>
 </table>
+
+</div>
+
+<div align="center">
+
+## 📽️ 동⁠료⁠평⁠가 발⁠표 슬⁠라⁠이⁠드
+
+과⁠제 목⁠표 5⁠개⁠를 축⁠으⁠로 만⁠든 13⁠장⁠짜⁠리 발⁠표 자⁠료⁠예⁠요⁠.<br/>
+그⁠림⁠을 누⁠르⁠면 웹⁠에⁠서 바⁠로 넘⁠겨 볼 수 있⁠어⁠요 (← → 키 또⁠는 화⁠면 클⁠릭⁠).
+
+<a href="https://bomigrace-byte.github.io/linux-permission-study/slides/"><img src="slides/cover.png" width="720" alt="발표 슬라이드 표지"/></a>
+
+[🌐 웹⁠으⁠로 보⁠기](https://bomigrace-byte.github.io/linux-permission-study/slides/) · [📄 PDF](slides/linux-permission-slides.pdf) · [📊 PPTX (⁠발⁠표⁠자 노⁠트 포⁠함⁠)](slides/linux-permission-slides.pptx)
 
 </div>
 
@@ -487,6 +501,7 @@ drwxrwx--- 2 vomefall6468 devteam 4096 Dec 13 02:53 /srv/practice/shared
 │   ├── bonus.md              # 보너스 · 계정별 접근 범위 표
 │   ├── my-words.md           # 내 말로 정리한 핵심 Q&A 9개
 │   └── study-qa.md           # 동료평가 문답 (스터디 자료)
+├── slides/                   # 동료평가 발표 슬라이드 (웹 · PDF · PPTX)
 ├── assets/                   # README 그림 (SVG)
 └── README.md
 ```

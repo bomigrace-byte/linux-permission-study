@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리눅스 권한 실습 동료평가 발표</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--ink:#12172A;--ink2:#0A0E1A;--paper:#F4F1EA;--accent:#FF7A45;--accentDeep:#C2410C;--soft:#B9C3D6;--softDark:#4A5163;--green:#6FD39A;--blue:#7DB4FF;--red:#FF8A8A;}
+section{padding:128px;background:var(--ink);color:var(--paper);font-family:'Noto Sans KR',Arial,sans-serif;display:flex;flex-direction:column;}
+section.light{background:var(--paper);color:var(--ink);}
+section.accent{background:var(--accent);color:var(--ink);}
+h1{font-size:96px;font-weight:900;line-height:1.15;margin:0;}
+h2{font-size:60px;font-weight:900;line-height:1.2;margin:12px 0 0 0;}
+h3{font-size:36px;font-weight:700;line-height:1.3;margin:0;}
+p{font-size:28px;line-height:1.6;margin:0;color:var(--soft);}
+section.light p{color:var(--softDark);}
+section.accent p{color:var(--ink);}
+.eyebrow{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;font-weight:700;letter-spacing:0.12em;color:var(--accent);}
+section.light .eyebrow{color:var(--accentDeep);}
+section.accent .eyebrow{color:var(--ink);}
+.hl{color:var(--accent);}
+section.light .hl{color:var(--accentDeep);}
+.body{flex:1;display:flex;gap:56px;margin-top:56px;align-items:stretch;}
+.col{flex:1;display:flex;flex-direction:column;gap:28px;}
+.term{background:var(--ink2);border-radius:24px;padding:40px 44px;display:flex;flex-direction:column;gap:20px;}
+.term .bar{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#6B7590;}
+.term p.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;line-height:1.6;color:#D7DEEA;white-space:pre-wrap;}
+section.light .term p.code{color:#D7DEEA;}
+.term .pr{color:var(--green);}
+.term .err{color:var(--red);}
+.term .em{color:var(--blue);}
+.card{background:#1C2340;border-radius:24px;padding:36px 40px;display:flex;flex-direction:column;gap:14px;}
+section.light .card{background:#FFFFFF;border:2px solid #E3DED3;}
+.card .num{font-family:'JetBrains Mono','Courier New',monospace;font-size:60px;font-weight:700;color:var(--accent);line-height:1;}
+section.light .card .num{color:var(--accentDeep);}
+.card .tag{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;font-weight:700;color:var(--accent);}
+section.light .card .tag{color:var(--accentDeep);}
+.row{display:flex;gap:28px;}
+.row > .card{flex:1;}
+.point{display:flex;gap:28px;align-items:baseline;}
+.point .k{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;font-weight:700;color:var(--accent);width:260px;flex:none;}
+section.light .point .k{color:var(--accentDeep);}
+.point p{flex:1;}
+.banner{margin-top:40px;border-radius:24px;padding:32px 44px;background:var(--accent);}
+.banner p{color:var(--ink);font-size:32px;font-weight:700;}
+section.light .banner{background:var(--ink);}
+section.light .banner p{color:var(--paper);}
+table{border-collapse:collapse;width:100%;}
+th{font-size:26px;font-weight:700;text-align:left;padding:20px 24px;color:var(--accent);border-bottom:3px solid var(--accent);}
+section.light th{color:var(--accentDeep);border-bottom:3px solid var(--accentDeep);}
+td{font-size:28px;line-height:1.5;padding:22px 24px;border-bottom:2px solid #2A3254;color:var(--paper);vertical-align:top;}
+section.light td{color:var(--ink);border-bottom:2px solid #DDD7CA;}
+td.mono, span.mono{font-family:'JetBrains Mono','Courier New',monospace;}
+.bits{display:flex;gap:24px;justify-content:center;margin-top:48px;}
+.bit{display:flex;flex-direction:column;align-items:center;gap:12px;border-radius:24px;padding:24px 36px;}
+.bit .b{font-family:'JetBrains Mono','Courier New',monospace;font-size:96px;font-weight:700;line-height:1.1;}
+.bit p{font-size:26px;font-weight:700;}
+.bit.d{background:#E9E4D8;}
+.bit.o{background:#DCE8FF;}
+.bit.g{background:#D9F2E3;}
+.bit.x{background:#FFE1D6;}
+.chips{display:flex;gap:20px;align-items:center;margin-top:40px;}
+.chip{background:#1C2340;border:2px solid var(--accent);border-radius:999px;padding:16px 32px;}
+.chip p{font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;color:var(--paper);font-weight:700;}
+.arrow{font-size:36px;color:var(--accent);}
+.pill{display:inline-block;border:2px solid var(--soft);border-radius:999px;padding:8px 24px;}
+.pill p{font-size:24px;font-weight:700;color:var(--paper);}
+@keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+.rise{animation:rise 0.6s ease-out both;}
+.d1{animation-delay:0.15s;}
+.d2{animation-delay:0.3s;}
+.d3{animation-delay:0.45s;}
+.d4{animation-delay:0.6s;}
+
+html,body{margin:0;height:100%;background:#05070D;overflow:hidden;}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;}
+#stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;display:none;}
+#stage>section.on{display:flex;}
+body.print #stage>section{display:flex;}
+#nav{position:fixed;bottom:16px;right:20px;display:flex;gap:8px;align-items:center;font:14px sans-serif;color:#8A93A8;z-index:9}
+#nav button{background:#1C2340;color:#F4F1EA;border:1px solid #333B5A;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:16px}
+</style></head><body>
+<div id="stage">
+<section id="cover">
+  <div class="body" style="margin-top:0;align-items:center;">
+    <div class="col" style="flex:1.15;gap:36px;">
+      <p class="eyebrow rise">LINUX · PERMISSION LAB</p>
+      <h1 class="rise d1">아무나 내 문서를<br>삭제하지 <span class="hl">못하게</span> 하기</h1>
+      <p class="rise d2" style="font-size:32px;">과제 목표 5개로 돌아보는 리눅스 권한 실습</p>
+      <div class="row rise d3" style="gap:16px;">
+        <div class="pill"><p>Ubuntu 26.04 · WSL2</p></div>
+        <div class="pill"><p>요구사항 6/6 + 보너스</p></div>
+      </div>
+    </div>
+    <div class="col rise d2" style="flex:1;">
+      <div class="term">
+        <p class="bar">● ● ●&nbsp;&nbsp;/srv/practice</p>
+        <p class="code"><span class="pr">$</span> ls -ld shared
+drwxrwx--- vomefall6468 <span class="em">devteam</span>
+<span class="pr">$</span> su - guestuser
+<span class="pr">$</span> cd /srv/practice/shared
+<span class="err">-bash: cd: /srv/practice/shared:
+Permission denied</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goals" class="light">
+  <p class="eyebrow">LEARNING GOALS</p>
+  <h2>과제 목표 5개</h2>
+  <div class="row rise d1" style="margin-top:64px;flex:1;">
+    <div class="card"><p class="num">01</p><h3>실행 주체 확인</h3><p>지금 누가 명령을 실행하는가</p></div>
+    <div class="card"><p class="num">02</p><h3>rwx의 의미</h3><p>파일과 폴더에서 다르게 동작</p></div>
+    <div class="card"><p class="num">03</p><h3>그룹 경계</h3><p>소유자·그룹·기타 중 어느 칸인가</p></div>
+    <div class="card"><p class="num">04</p><h3>같은 오류, 다른 원인</h3><p>Permission denied 원인 찾기</p></div>
+    <div class="card"><p class="num">05</p><h3>프로세스와 sudo</h3><p>실행 계정과 sudo 범위</p></div>
+  </div>
+</section>
+
+<section id="principle" class="accent" style="justify-content:center;">
+  <p class="eyebrow">ONE IDEA</p>
+  <h1 class="rise d1" style="font-size:120px;margin-top:24px;">필요한 만큼만,<br>필요한 사람에게.</h1>
+  <p class="rise d2" style="font-size:36px;margin-top:48px;font-weight:700;">최소 권한 원칙: 일에 필요한 권한만 주고, 나머지는 막아 둔다.</p>
+</section>
+
+<section id="g1">
+  <p class="eyebrow">GOAL 01 · 실행 주체 확인</p>
+  <h2>지금 명령을 실행하는 건 <span class="hl">누구</span>인가</h2>
+  <div class="body">
+    <div class="col" style="justify-content:center;gap:40px;">
+      <div class="point rise d1"><p class="k">useradd·passwd</p><p>실험용 계정 devuser, guestuser를 만들고 비밀번호를 설정</p></div>
+      <div class="point rise d2"><p class="k">su -</p><p>다른 계정으로 완전히 갈아타서 그 사람 입장에서 실행</p></div>
+      <div class="point rise d3"><p class="k">whoami · id</p><p>바뀐 계정 이름과 소속 그룹을 눈으로 확인</p></div>
+    </div>
+    <div class="col rise d2">
+      <div class="term" style="flex:1;justify-content:center;">
+        <p class="bar">● ● ●&nbsp;&nbsp;계정 확인</p>
+        <p class="code"><span class="pr">$</span> id devuser
+uid=1002(devuser) gid=1004(devuser)
+groups=1004(devuser),<span class="em">1003(devteam)</span>
+<span class="pr">$</span> getent group devteam
+devteam:x:1003:devuser</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="g2" class="light">
+  <p class="eyebrow">GOAL 02 · rwx의 의미</p>
+  <h2>같은 rwx, 파일과 폴더에서는 <span class="hl">다르게</span></h2>
+  <div class="rise d1" style="margin-top:56px;">
+    <table>
+      <tr><th style="width:16%;">권한</th><th>파일에서</th><th>폴더에서</th></tr>
+      <tr><td class="mono"><b>r</b> (4)</td><td>내용 읽기</td><td>안의 목록 보기 (ls)</td></tr>
+      <tr><td class="mono"><b>w</b> (2)</td><td>내용 고치기</td><td>안에 만들기·이름 바꾸기·<b>삭제</b></td></tr>
+      <tr><td class="mono"><b>x</b> (1)</td><td>프로그램으로 실행</td><td>안으로 <b>들어가기</b> (cd)</td></tr>
+    </table>
+  </div>
+  <div class="banner rise d2"><p>폴더의 w = 안의 파일 삭제 · 폴더의 x = 들어가기</p></div>
+</section>
+
+<section id="g2exp">
+  <p class="eyebrow">GOAL 02 · 삭제 실험</p>
+  <h2>읽기 전용 파일(444)은 <span class="hl">지워질까?</span></h2>
+  <div class="row rise d1" style="margin-top:56px;">
+    <div class="card">
+      <p class="tag">폴더 755 (소유자 w 있음)</p>
+      <h3>rm test.txt → 삭제됨</h3>
+      <p>write-protected 질문은 확인일 뿐, 막지 못했다</p>
+    </div>
+    <div class="card">
+      <p class="tag">폴더 555 (w 없음)</p>
+      <h3>rm test.txt → 거부</h3>
+      <p class="mono" style="font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--red);">rm: cannot remove 'test.txt': Permission denied</p>
+    </div>
+  </div>
+  <div class="banner rise d2"><p>파일 삭제 = 폴더의 목록을 바꾸는 일 → 폴더의 w가 결정한다</p></div>
+</section>
+
+<section id="g3" class="light">
+  <p class="eyebrow">GOAL 03 · 그룹 경계</p>
+  <h2>shared 폴더 <span class="hl">770</span>, 누가 어느 칸인가</h2>
+  <div class="bits rise d1">
+    <div class="bit d"><p class="b">d</p><p>폴더</p></div>
+    <div class="bit o"><p class="b">rwx</p><p>소유자 7</p></div>
+    <div class="bit g"><p class="b">rwx</p><p>그룹 devteam 7</p></div>
+    <div class="bit x"><p class="b">---</p><p>기타 0</p></div>
+  </div>
+  <div class="row rise d2" style="margin-top:48px;">
+    <div class="card"><p class="tag">소유자</p><h3>vomefall6468</h3><p>만든 사람, 모든 권한</p></div>
+    <div class="card"><p class="tag">그룹 칸</p><h3>devuser</h3><p>devteam 소속이라 읽기·쓰기·들어가기 가능</p></div>
+    <div class="card"><p class="tag">기타 칸</p><h3>guestuser</h3><p>팀 밖이라 0, 들어가지도 못함</p></div>
+  </div>
+  <p class="rise d3" style="margin-top:32px;font-size:26px;">리눅스는 소유자 → 그룹 → 기타 순서로 보고, 처음 맞는 칸 하나만 적용한다.</p>
+</section>
+
+<section id="g3group">
+  <p class="eyebrow">GOAL 03 · 헷갈렸던 점</p>
+  <h2>그룹 칸은 <span class="hl">폴더에 적힌 그룹</span> 기준</h2>
+  <div class="rise d1" style="margin-top:56px;">
+    <table>
+      <tr><th>폴더</th><th>권한</th><th>폴더의 그룹</th><th>devuser가 받는 칸</th></tr>
+      <tr><td class="mono">/srv/practice</td><td class="mono">755</td><td class="mono">vomefall6468</td><td>기타 칸 <span class="mono">r-x</span> (만들기 불가)</td></tr>
+      <tr><td class="mono">/srv/practice/shared</td><td class="mono">770</td><td class="mono">devteam</td><td>그룹 칸 <span class="mono">rwx</span> (만들기 가능)</td></tr>
+    </table>
+  </div>
+  <div class="banner rise d2"><p>내가 어떤 그룹에 속했는지가 아니라, 그 폴더의 그룹과 맞는지를 본다</p></div>
+</section>
+
+<section id="g3why" class="light">
+  <p class="eyebrow">GOAL 03 · 왜 그룹으로 관리하나</p>
+  <h2>새 팀원은 <span class="hl">명단에 한 줄</span>, 폴더 권한은 그대로</h2>
+  <div class="body">
+    <div class="col rise d1" style="flex:1.2;">
+      <div class="term" style="flex:1;">
+        <p class="bar">● ● ●&nbsp;&nbsp;devuser2 실험</p>
+        <p class="code"><span class="pr">$</span> sudo usermod -aG devteam devuser2
+<span class="pr">$</span> sudo -u devuser2 ls /srv/practice/shared
+bonus_dev.txt  bonus_me.txt  memo.txt
+<span class="pr">$</span> sudo gpasswd -d devuser2 devteam
+<span class="pr">$</span> sudo -u devuser2 ls /srv/practice/shared
+<span class="err">ls: cannot open directory
+'/srv/practice/shared': Permission denied</span></p>
+      </div>
+    </div>
+    <div class="col rise d2" style="justify-content:center;">
+      <div class="card"><p class="tag">그룹 없이</p><h3>폴더마다 권한을 따로 손봐야 함</h3><p>사람이 늘수록 바꿀 곳도 늘어남</p></div>
+      <div class="card"><p class="tag">그룹으로</p><h3>그룹 명단에 넣고 빼기만</h3><p>폴더 권한(770)은 한 번도 안 건드림</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="g4">
+  <p class="eyebrow">GOAL 04 · 같은 오류, 다른 원인</p>
+  <h2>Permission denied, <span class="hl">어디가</span> 막았나</h2>
+  <div class="row rise d1" style="margin-top:56px;">
+    <div class="card">
+      <p class="tag">파일 문제</p>
+      <p class="code" style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#D7DEEA;white-space:pre-wrap;">$ cat read.txt
+<span style="color:var(--red);">cat: read.txt: Permission denied</span>
+$ ls -l read.txt
+--w------- ... read.txt</p>
+      <p>파일에 r이 없어서 읽기 실패</p>
+    </div>
+    <div class="card">
+      <p class="tag">폴더 문제</p>
+      <p class="code" style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#D7DEEA;white-space:pre-wrap;">$ cat box/inside.txt
+<span style="color:var(--red);">cat: box/inside.txt: Permission denied</span>
+$ ls -ld box
+drw------- ... box</p>
+      <p>파일은 644로 멀쩡, 폴더에 x가 없어서 실패</p>
+    </div>
+  </div>
+  <div class="chips rise d2">
+    <div class="chip"><p>① ls -l 파일</p></div><p class="arrow">→</p>
+    <div class="chip"><p>② ls -ld 폴더</p></div><p class="arrow">→</p>
+    <div class="chip"><p>③ namei -l 경로 전체</p></div>
+  </div>
+</section>
+
+<section id="g5" class="light">
+  <p class="eyebrow">GOAL 05 · 프로세스와 sudo</p>
+  <h2>프로세스도 <span class="hl">주인</span>이 있다</h2>
+  <div class="body">
+    <div class="col rise d1" style="flex:1.2;">
+      <div class="term" style="flex:1;">
+        <p class="bar">● ● ●&nbsp;&nbsp;sleep 두 개</p>
+        <p class="code"><span class="pr">$</span> ps -eo user:20,pid,comm | grep sleep
+vomefall6468   12289 sleep
+<span class="em">root</span>           12302 sleep
+<span class="pr">$</span> kill 12302
+<span class="err">-bash: kill: (12302) - Operation not permitted</span>
+<span class="pr">$</span> sudo kill 12302
+[2]+  Terminated   sudo sleep 300</p>
+      </div>
+    </div>
+    <div class="col rise d2" style="justify-content:center;gap:24px;">
+      <h3>sudo가 필요했던 곳</h3>
+      <p>· 계정·그룹 만들기 (useradd, groupadd)</p>
+      <p>· 그룹 넣고 빼기 (usermod, gpasswd)</p>
+      <p>· /srv 아래 폴더 만들기·소유자 바꾸기</p>
+      <p>· root가 띄운 프로세스 끝내기</p>
+    </div>
+  </div>
+  <div class="banner rise d3"><p>내 권한으로 안 되는 일에만, 그 명령 하나에만 sudo</p></div>
+</section>
+
+<section id="recap">
+  <p class="eyebrow">RECAP</p>
+  <h2>목표 5개, 한 줄로</h2>
+  <div class="rise d1" style="margin-top:48px;">
+    <table>
+      <tr><th style="width:30%;">목표</th><th>한 줄 정리</th></tr>
+      <tr><td>01 실행 주체 확인</td><td>권한은 누가 실행하느냐로 갈린다. whoami·id로 먼저 확인</td></tr>
+      <tr><td>02 rwx의 의미</td><td>파일 삭제는 폴더의 w, 들어가기는 폴더의 x</td></tr>
+      <tr><td>03 그룹 경계</td><td>폴더의 그룹과 맞으면 그룹 칸, 아니면 기타 칸</td></tr>
+      <tr><td>04 같은 오류, 다른 원인</td><td>ls -l → ls -ld → namei -l 순서로 점검</td></tr>
+      <tr><td>05 프로세스와 sudo</td><td>프로세스도 주인이 있고, sudo는 필요한 명령에만</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="end" class="accent" style="justify-content:center;">
+  <p class="eyebrow">THANK YOU</p>
+  <h1 class="rise d1" style="font-size:132px;margin-top:24px;">감사합니다</h1>
+  <p class="rise d2" style="font-size:40px;font-weight:700;margin-top:24px;">질문 받겠습니다</p>
+  <p class="rise d3" style="font-family:'JetBrains Mono',monospace;font-size:28px;margin-top:64px;">github.com/bomigrace-byte/linux-permission-study</p>
+</section>
+
+</div>
+<div id="nav"><button id="prev" aria-label="이전">‹</button><span id="cnt"></span><button id="next" aria-label="다음">›</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;
+const q=new URLSearchParams(location.search);if(q.get('s'))i=Math.max(0,Math.min(S.length-1,+q.get('s')-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.transformOrigin='0 0';st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center center';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('cnt').textContent=(i+1)+' / '+S.length;}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);});
+document.getElementById('stage').addEventListener('click',e=>{const r=innerWidth/2;show(e.clientX>r?i+1:i-1);});
+addEventListener('resize',fit);fit();show(i);
+</script></body></html>
