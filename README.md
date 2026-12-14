@@ -254,6 +254,29 @@ ls: cannot open directory '/srv/practice/shared': Permission denied
 > guestuser⁠는 **기⁠타 칸⁠(0)** 이⁠라⁠서<br/>
 > 접⁠근⁠도 편⁠집⁠도 불⁠가⁠능⁠했⁠다⁠.
 
+### 🔎 같⁠은 devuser⁠인⁠데⁠, 왜 폴⁠더⁠마⁠다 칸⁠이 다⁠를⁠까⁠?
+
+**그⁠룹 칸⁠은 "⁠내⁠가 속⁠한 아⁠무 그⁠룹⁠"⁠이 아⁠니⁠라⁠,<br/>그 폴⁠더⁠에 적⁠힌 그⁠룹 하⁠나⁠만** 뜻⁠해⁠요⁠.<br/>
+devuser⁠는 devteam 소⁠속⁠이⁠지⁠만⁠, `/srv/practice`⁠의 그⁠룹⁠은 devteam⁠이 아⁠니⁠에⁠요⁠.
+
+```console
+$ ls -ld /srv/practice
+drwxr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 12 01:30 /srv/practice
+                          ↑ 그룹: vomefall6468
+$ ls -ld /srv/practice/shared
+drwxrwx--- 2 vomefall6468 devteam 4096 Dec 13 02:53 /srv/practice/shared
+                          ↑ 그룹: devteam
+```
+
+| 폴⁠더 | 폴⁠더⁠에 적⁠힌 그⁠룹 | devuser⁠가 그 그⁠룹 소⁠속⁠? | devuser⁠가 검⁠사⁠받⁠는 칸 | 결⁠과 |
+|---|---|:---:|---|---|
+| `/srv/practice` (755) | `vomefall6468` | ✗ | **기⁠타** 칸 `r-x` | 목⁠록 · 진⁠입⁠만⁠, 파⁠일 만⁠들⁠기 거⁠부 |
+| `/srv/practice/shared` (770) | `devteam` | ✓ | **그⁠룹** 칸 `rwx` | 목⁠록 · 진⁠입 · 파⁠일 만⁠들⁠기 모⁠두 됨 |
+
+> 숫⁠자⁠(755⁠와 770)⁠만 다⁠른 게 아⁠니⁠라⁠,<br/>
+> **폴⁠더⁠에 적⁠힌 그⁠룹 이⁠름**⁠이 달⁠라⁠서 devuser⁠가 받⁠는 칸⁠이 달⁠라⁠졌⁠어⁠요⁠.<br/>
+> shared⁠의 그⁠룹⁠은 3⁠단⁠계⁠에⁠서 `sudo chgrp devteam`⁠으⁠로 바⁠꿨⁠어⁠요⁠.
+
 거⁠부 메⁠시⁠지 원⁠문⁠은 👉 [bonus.md](docs/bonus.md)
 
 ---

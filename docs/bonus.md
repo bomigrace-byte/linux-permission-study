@@ -89,6 +89,24 @@ devuser@DESKTOP-ATKAH7S:~$ exit
 logout
 ```
 
+## 같은 devuser인데 폴더마다 칸이 다른 이유
+
+그룹 칸은 내가 속한 아무 그룹이 아니라, 그 폴더에 적힌 그룹 하나만 뜻한다. devuser는 devteam 소속이지만 `/srv/practice`의 그룹은 `vomefall6468`이라서 기타 칸으로 검사되고, `/srv/practice/shared`의 그룹은 `devteam`이라서 그룹 칸으로 검사된다.
+
+```
+$ ls -ld /srv/practice
+drwxr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 12 01:30 /srv/practice
+                          ↑ 그룹: vomefall6468
+$ ls -ld /srv/practice/shared
+drwxrwx--- 2 vomefall6468 devteam 4096 Dec 13 02:53 /srv/practice/shared
+                          ↑ 그룹: devteam
+```
+
+| 폴더 | 폴더에 적힌 그룹 | devuser가 그 그룹 소속? | devuser가 검사받는 칸 | 결과 |
+|---|---|:---:|---|---|
+| `/srv/practice` (755) | `vomefall6468` | ✗ | **기타** 칸 `r-x` | 목록 · 진입만, 파일 만들기 거부 |
+| `/srv/practice/shared` (770) | `devteam` | ✓ | **그룹** 칸 `rwx` | 목록 · 진입 · 파일 만들기 모두 됨 |
+
 ## 정리 (내 말로 쓰기)
 
 - /srv/practice(755): 소유자 vomefall6468은 소유자 칸이라 전부 접근-편집 가능했다. devuser와 guestuser는 둘 다 기타 칸이라서 접근-읽기만 가능했다(목록 읽기, 진입은 됨, 파일 만들기는 Permission denied).
