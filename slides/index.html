@@ -219,17 +219,18 @@ rm: remove write-protected regular file 'test.txt'? y
     <p style="font-size:28px;font-weight:700;color:var(--paper);">devuser 소속:</p>
     <div class="pill"><p class="mono" style="font-family:'JetBrains Mono',monospace;">devuser</p></div>
     <div class="pill" style="border-color:var(--blue);"><p style="font-family:'JetBrains Mono',monospace;color:var(--blue);">devteam</p></div>
+    <p style="font-size:26px;margin-left:24px;">두 폴더 모두 <b style="color:var(--paper);">소유자는 vomefall6468</b> → devuser는 소유자가 아님</p>
   </div>
   <div class="row rise d2" style="margin-top:28px;">
     <div class="term" style="flex:1;gap:14px;">
-      <p class="bar">/srv/practice · 755 · 폴더 그룹 vomefall6468</p>
-      <h3 style="font-size:30px;">devteam과 다름 → <span style="color:var(--red);">기타 칸 r-x</span></h3>
+      <p class="bar">practice 755 · 소유자·그룹 모두 vomefall6468</p>
+      <h3 style="font-size:28px;line-height:1.6;">소유자? 아님 → 그룹(vomefall6468)? 아님<br>→ <span style="color:var(--red);">기타 칸 r-x</span> (w 없음)</h3>
       <p class="code"><span class="who">devuser$</span> touch /srv/practice/bonus_dev.txt
 <span class="err">touch: cannot touch '/srv/practice/bonus_dev.txt': Permission denied</span></p>
     </div>
     <div class="term" style="flex:1;gap:14px;">
-      <p class="bar">/srv/practice/shared · 770 · 폴더 그룹 devteam</p>
-      <h3 style="font-size:30px;">devteam과 같음 → <span style="color:var(--green);">그룹 칸 rwx</span></h3>
+      <p class="bar">shared 770 · 소유자 vomefall6468 · 그룹 devteam</p>
+      <h3 style="font-size:28px;line-height:1.6;">소유자? 아님 → 그룹(devteam)? 맞음<br>→ <span style="color:var(--green);">그룹 칸 rwx</span></h3>
       <p class="code"><span class="who">devuser$</span> touch /srv/practice/shared/bonus_dev.txt
 <span class="who">devuser$</span> ls /srv/practice/shared
 <span class="em">bonus_dev.txt</span>  bonus_me.txt  memo.txt</p>
