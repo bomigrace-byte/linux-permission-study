@@ -305,7 +305,7 @@ Removing user devuser2 from group devteam
 <section id="g5" class="light">
   <p class="eyebrow">GOAL 05 · 프로세스와 sudo</p>
   <h2>프로세스도 <span class="hl">주인</span>이 있다</h2>
-  <div class="body">
+  <div class="body" style="margin-top:32px;">
     <div class="col rise d1" style="flex:1.2;">
       <div class="term" style="flex:1;">
         <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 5단계 프로세스</p>
@@ -324,14 +324,11 @@ vomefall6468            12289 sleep
       </div>
     </div>
     <div class="col rise d2" style="justify-content:center;gap:24px;">
-      <h3>sudo가 필요했던 곳</h3>
-      <p>· 계정·그룹 만들기 (useradd, groupadd)</p>
-      <p>· 그룹 넣고 빼기 (usermod, gpasswd)</p>
-      <p>· /srv 아래 폴더 만들기·소유자 바꾸기</p>
-      <p>· root가 띄운 프로세스 끝내기</p>
+      <div class="card"><p class="tag">내 것 → 내 권한으로 됨</p><h3 style="font-size:30px;">내가 주인인 파일·폴더·프로세스</h3><p>chmod, rm, cat, 내가 띄운 sleep 끄기</p></div>
+      <div class="card"><p class="tag">남의 것·시스템 것 → sudo 필요</p><h3 style="font-size:30px;">계정·그룹 관리, root 폴더, root 프로세스</h3><p>useradd, usermod, /srv 아래 폴더 만들기, root의 sleep 끄기</p></div>
     </div>
   </div>
-  <div class="banner rise d3"><p>내 권한으로 안 되는 일에만, 그 명령 하나에만 sudo</p></div>
+  <div class="banner rise d3" style="margin-top:24px;"><p>내 권한으로 안 되는 일에만, 그 명령 하나에만 sudo</p></div>
 </section>
 
 <section id="recap">
