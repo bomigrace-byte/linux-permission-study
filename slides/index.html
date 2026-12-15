@@ -270,8 +270,8 @@ Removing user devuser2 from group devteam
 <section id="g4">
   <p class="eyebrow">GOAL 04 · 같은 오류, 다른 원인</p>
   <h2>Permission denied, <span class="hl">어디가</span> 막았나</h2>
-  <p style="margin-top:16px;font-size:26px;">두 실험 모두 소유자(vomefall6468)가 /srv/practice에서 직접 실행했어요.</p>
-  <div class="row rise d1" style="margin-top:32px;">
+  <p style="margin-top:12px;font-size:26px;">두 실험 모두 소유자(vomefall6468)가 /srv/practice에서 직접 실행했어요.</p>
+  <div class="row rise d1" style="margin-top:24px;">
     <div class="term" style="flex:1;">
       <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 4-1 파일 문제</p>
       <p class="code"><span class="who">vomefall6468$</span> echo secret > read.txt
@@ -294,11 +294,12 @@ Removing user devuser2 from group devteam
       <p style="font-size:26px;">→ 파일은 그대로, 폴더에 x가 없어서 실패</p>
     </div>
   </div>
-  <div class="chips rise d2" style="margin-top:32px;">
+  <div class="chips rise d2" style="margin-top:24px;">
     <div class="chip"><p>① ls -l 파일</p></div><p class="arrow">→</p>
     <div class="chip"><p>② ls -ld 폴더</p></div><p class="arrow">→</p>
     <div class="chip"><p>③ namei -l 경로 전체</p></div>
   </div>
+  <p class="rise d3" style="margin-top:20px;font-size:26px;">※ <span style="font-family:'JetBrains Mono',monospace;color:var(--paper);">cat</span> = 파일 내용을 화면에 보여 주기 → <b style="color:var(--paper);">읽기(r) 권한이 필요</b> · <span style="font-family:'JetBrains Mono',monospace;color:var(--paper);">chmod 200</span> = 소유자 -w- (r 없음)</p>
 </section>
 
 <section id="g5" class="light">
