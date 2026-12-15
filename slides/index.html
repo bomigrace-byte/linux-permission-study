@@ -20,7 +20,7 @@ section.light .hl{color:var(--accentDeep);}
 .col{flex:1;display:flex;flex-direction:column;gap:28px;}
 .term{background:var(--ink2);border-radius:24px;padding:40px 44px;display:flex;flex-direction:column;gap:20px;}
 .term .bar{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#6B7590;}
-.term p.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;line-height:1.6;color:#D7DEEA;white-space:pre-wrap;}
+.term p.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;line-height:1.6;color:#D7DEEA;white-space:pre-wrap;}
 section.light .term p.code{color:#D7DEEA;}
 .term .pr{color:var(--green);}
 .term .err{color:var(--red);}
@@ -68,6 +68,10 @@ td.mono, span.mono{font-family:'JetBrains Mono','Courier New',monospace;}
 .d3{animation-delay:0.45s;}
 .d4{animation-delay:0.6s;}
 
+.term .cm{color:#6B7590;}
+.term .who{color:var(--green);}
+.term .who.g{color:#FFC56B;}
+
 html,body{margin:0;height:100%;background:#05070D;overflow:hidden;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;}
 #stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;display:none;}
@@ -90,13 +94,13 @@ body.print #stage>section{display:flex;}
     </div>
     <div class="col rise d2" style="flex:1;">
       <div class="term">
-        <p class="bar">● ● ●&nbsp;&nbsp;/srv/practice</p>
-        <p class="code"><span class="pr">$</span> ls -ld shared
-drwxrwx--- vomefall6468 <span class="em">devteam</span>
-<span class="pr">$</span> su - guestuser
-<span class="pr">$</span> cd /srv/practice/shared
-<span class="err">-bash: cd: /srv/practice/shared:
-Permission denied</span></p>
+        <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 보너스 (guestuser)</p>
+        <p class="code"><span class="who">vomefall6468$</span> su - guestuser
+Password:
+<span class="who g">guestuser$</span> cd /srv/practice/shared
+<span class="err">-bash: cd: /srv/practice/shared: Permission denied</span>
+<span class="who g">guestuser$</span> ls /srv/practice/shared
+<span class="err">ls: cannot open directory '/srv/practice/shared': Permission denied</span></p>
       </div>
     </div>
   </div>
@@ -131,12 +135,16 @@ Permission denied</span></p>
     </div>
     <div class="col rise d2">
       <div class="term" style="flex:1;justify-content:center;">
-        <p class="bar">● ● ●&nbsp;&nbsp;계정 확인</p>
-        <p class="code"><span class="pr">$</span> id devuser
-uid=1002(devuser) gid=1004(devuser)
-groups=1004(devuser),<span class="em">1003(devteam)</span>
-<span class="pr">$</span> getent group devteam
-devteam:x:1003:devuser</p>
+        <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 1단계 계정과 그룹</p>
+        <p class="code"><span class="who">vomefall6468$</span> sudo groupadd devteam
+<span class="who">vomefall6468$</span> sudo useradd -m -s /bin/bash devuser
+<span class="cm"># (passwd 비밀번호 설정 생략)</span>
+<span class="who">vomefall6468$</span> sudo usermod -aG devteam devuser
+<span class="who">vomefall6468$</span> id devuser
+uid=1002(devuser) gid=1004(devuser) groups=1004(devuser),<span class="em">1003(devteam)</span>
+<span class="cm"># 12/14 사전평가 보완 때 그룹 쪽에서도 확인</span>
+<span class="who">vomefall6468$</span> getent group devteam
+devteam:x:1003:<span class="em">devuser</span></p>
       </div>
     </div>
   </div>
@@ -210,18 +218,22 @@ devteam:x:1003:devuser</p>
   <div class="body">
     <div class="col rise d1" style="flex:1.2;">
       <div class="term" style="flex:1;">
-        <p class="bar">● ● ●&nbsp;&nbsp;devuser2 실험</p>
-        <p class="code"><span class="pr">$</span> sudo usermod -aG devteam devuser2
-<span class="pr">$</span> sudo -u devuser2 ls /srv/practice/shared
+        <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 보강 2 (새 팀원 devuser2)</p>
+        <p class="code"><span class="cm"># sudo -u devuser2 = devuser2 권한으로 실행해 보기</span>
+<span class="who">vomefall6468$</span> sudo useradd -m -s /bin/bash devuser2
+<span class="who">vomefall6468$</span> sudo usermod -aG devteam devuser2
+<span class="who">vomefall6468$</span> id devuser2
+uid=1003(devuser2) gid=1005(devuser2) groups=1005(devuser2),<span class="em">1003(devteam)</span>
+<span class="who">vomefall6468$</span> sudo -u devuser2 ls /srv/practice/shared
 bonus_dev.txt  bonus_me.txt  memo.txt
-<span class="pr">$</span> sudo gpasswd -d devuser2 devteam
-<span class="pr">$</span> sudo -u devuser2 ls /srv/practice/shared
-<span class="err">ls: cannot open directory
-'/srv/practice/shared': Permission denied</span></p>
+<span class="who">vomefall6468$</span> sudo gpasswd -d devuser2 devteam
+Removing user devuser2 from group devteam
+<span class="who">vomefall6468$</span> sudo -u devuser2 ls /srv/practice/shared
+<span class="err">ls: cannot open directory '/srv/practice/shared': Permission denied</span></p>
       </div>
     </div>
     <div class="col rise d2" style="justify-content:center;">
-      <div class="card"><p class="tag">그룹 없이</p><h3>폴더마다 권한을 따로 손봐야 함</h3><p>사람이 늘수록 바꿀 곳도 늘어남</p></div>
+      <div class="card"><p class="tag">그룹 없이</p><h3>다 열거나(777), 폴더마다 사람을 따로 적어야 함</h3><p>칸이 3개뿐이라 여러 명을 묶을 방법이 없음</p></div>
       <div class="card"><p class="tag">그룹으로</p><h3>그룹 명단에 넣고 빼기만</h3><p>폴더 권한(770)은 한 번도 안 건드림</p></div>
     </div>
   </div>
@@ -230,25 +242,31 @@ bonus_dev.txt  bonus_me.txt  memo.txt
 <section id="g4">
   <p class="eyebrow">GOAL 04 · 같은 오류, 다른 원인</p>
   <h2>Permission denied, <span class="hl">어디가</span> 막았나</h2>
-  <div class="row rise d1" style="margin-top:56px;">
-    <div class="card">
-      <p class="tag">파일 문제</p>
-      <p class="code" style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#D7DEEA;white-space:pre-wrap;">$ cat read.txt
-<span style="color:var(--red);">cat: read.txt: Permission denied</span>
-$ ls -l read.txt
---w------- ... read.txt</p>
-      <p>파일에 r이 없어서 읽기 실패</p>
+  <p style="margin-top:16px;font-size:26px;">두 실험 모두 소유자(vomefall6468)가 /srv/practice에서 직접 실행했어요.</p>
+  <div class="row rise d1" style="margin-top:32px;">
+    <div class="term" style="flex:1;">
+      <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 4-1 파일 문제</p>
+      <p class="code"><span class="who">vomefall6468$</span> echo secret > read.txt
+<span class="who">vomefall6468$</span> chmod 200 read.txt
+<span class="who">vomefall6468$</span> cat read.txt
+<span class="err">cat: read.txt: Permission denied</span>
+<span class="who">vomefall6468$</span> ls -l read.txt
+<span class="em">--w-------</span> 1 vomefall6468 vomefall6468 7 Dec 13 03:16 read.txt</p>
+      <p style="font-size:26px;">→ 파일에 r이 없어서 읽기 실패</p>
     </div>
-    <div class="card">
-      <p class="tag">폴더 문제</p>
-      <p class="code" style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#D7DEEA;white-space:pre-wrap;">$ cat box/inside.txt
-<span style="color:var(--red);">cat: box/inside.txt: Permission denied</span>
-$ ls -ld box
-drw------- ... box</p>
-      <p>파일은 644로 멀쩡, 폴더에 x가 없어서 실패</p>
+    <div class="term" style="flex:1;">
+      <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 4-3 폴더 문제</p>
+      <p class="code"><span class="who">vomefall6468$</span> mkdir box
+<span class="who">vomefall6468$</span> echo hi > box/inside.txt
+<span class="who">vomefall6468$</span> chmod 600 box
+<span class="who">vomefall6468$</span> cat box/inside.txt
+<span class="err">cat: box/inside.txt: Permission denied</span>
+<span class="who">vomefall6468$</span> ls -ld box
+<span class="em">drw-------</span> 2 vomefall6468 vomefall6468 4096 Dec 13 03:24 box</p>
+      <p style="font-size:26px;">→ 파일은 그대로, 폴더에 x가 없어서 실패</p>
     </div>
   </div>
-  <div class="chips rise d2">
+  <div class="chips rise d2" style="margin-top:32px;">
     <div class="chip"><p>① ls -l 파일</p></div><p class="arrow">→</p>
     <div class="chip"><p>② ls -ld 폴더</p></div><p class="arrow">→</p>
     <div class="chip"><p>③ namei -l 경로 전체</p></div>
@@ -261,14 +279,19 @@ drw------- ... box</p>
   <div class="body">
     <div class="col rise d1" style="flex:1.2;">
       <div class="term" style="flex:1;">
-        <p class="bar">● ● ●&nbsp;&nbsp;sleep 두 개</p>
-        <p class="code"><span class="pr">$</span> ps -eo user:20,pid,comm | grep sleep
-vomefall6468   12289 sleep
-<span class="em">root</span>           12302 sleep
-<span class="pr">$</span> kill 12302
+        <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 5단계 프로세스</p>
+        <p class="code"><span class="who">vomefall6468$</span> sleep 300 &amp;
+[1] 12289
+<span class="cm"># (sudo -v 로 비밀번호 먼저 입력, 생략)</span>
+<span class="who">vomefall6468$</span> sudo sleep 300 &amp;
+[2] 12298              <span class="cm"># sudo 자신의 번호</span>
+<span class="who">vomefall6468$</span> ps -eo user:20,pid,comm | grep sleep
+vomefall6468            12289 sleep
+<span class="em">root</span>                    12302 sleep   <span class="cm"># 실제 sleep</span>
+<span class="who">vomefall6468$</span> kill 12302
 <span class="err">-bash: kill: (12302) - Operation not permitted</span>
-<span class="pr">$</span> sudo kill 12302
-[2]+  Terminated   sudo sleep 300</p>
+<span class="who">vomefall6468$</span> sudo kill 12302
+[2]+  Terminated              sudo sleep 300</p>
       </div>
     </div>
     <div class="col rise d2" style="justify-content:center;gap:24px;">
