@@ -167,7 +167,7 @@ devteam:x:1003:<span class="em">devuser</span></p>
 <section id="g2exp">
   <p class="eyebrow">GOAL 02 · 삭제 실험</p>
   <h2>같은 <span class="hl">444 파일</span>, 폴더 권한만 바꿔서 지워 보기</h2>
-  <div class="row rise d1" style="margin-top:40px;">
+  <div class="row rise d1" style="margin-top:24px;">
     <div class="term" style="flex:1;gap:14px;">
       <p class="bar">실습기록 원문 · 첫 번째 시도</p>
       <h3 style="font-size:30px;">폴더 /srv/practice <span class="mono" style="font-family:'JetBrains Mono',monospace;">755</span> → <span style="color:var(--green);">삭제됨</span></h3>
@@ -175,6 +175,7 @@ devteam:x:1003:<span class="em">devuser</span></p>
 <span class="who">vomefall6468$</span> chmod 444 test.txt
 <span class="who">vomefall6468$</span> rm test.txt
 rm: remove write-protected regular file 'test.txt'? y
+<span class="cm" style="color:#FFC56B;"># ↑ 쓰기 금지(444)라 "그래도 지울래?" 묻는 경고일 뿐</span>
 <span class="cm"># 같은 조건으로 한 번 더 지운 뒤 확인</span>
 <span class="who">vomefall6468$</span> ls -l test.txt
 <span class="em">ls: cannot access 'test.txt': No such file or directory</span></p>
@@ -191,7 +192,7 @@ rm: remove write-protected regular file 'test.txt'? y
 -r--r--r-- 1 vomefall6468 vomefall6468 6 Dec 12 01:20 test.txt</p>
     </div>
   </div>
-  <div class="banner rise d2" style="margin-top:28px;"><p>파일은 둘 다 444 · 바뀐 건 폴더의 w뿐 → 삭제는 폴더의 w가 결정</p></div>
+  <div class="banner rise d2" style="margin-top:20px;"><p>파일은 둘 다 444 · 바뀐 건 폴더의 w뿐 → 삭제는 폴더의 w가 결정</p></div>
 </section>
 
 <section id="g3" class="light">
