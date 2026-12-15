@@ -166,20 +166,32 @@ devteam:x:1003:<span class="em">devuser</span></p>
 
 <section id="g2exp">
   <p class="eyebrow">GOAL 02 · 삭제 실험</p>
-  <h2>읽기 전용 파일(444)은 <span class="hl">지워질까?</span></h2>
-  <div class="row rise d1" style="margin-top:56px;">
-    <div class="card">
-      <p class="tag">폴더 755 (소유자 w 있음)</p>
-      <h3>rm test.txt → 삭제됨</h3>
-      <p>write-protected 질문은 확인일 뿐, 막지 못했다</p>
+  <h2>같은 <span class="hl">444 파일</span>, 폴더 권한만 바꿔서 지워 보기</h2>
+  <div class="row rise d1" style="margin-top:40px;">
+    <div class="term" style="flex:1;gap:14px;">
+      <p class="bar">실습기록 원문 · 첫 번째 시도</p>
+      <h3 style="font-size:30px;">폴더 /srv/practice <span class="mono" style="font-family:'JetBrains Mono',monospace;">755</span> → <span style="color:var(--green);">삭제됨</span></h3>
+      <p class="code"><span class="who">vomefall6468$</span> echo hello > test.txt
+<span class="who">vomefall6468$</span> chmod 444 test.txt
+<span class="who">vomefall6468$</span> rm test.txt
+rm: remove write-protected regular file 'test.txt'? y
+<span class="cm"># 같은 조건으로 한 번 더 지운 뒤 확인</span>
+<span class="who">vomefall6468$</span> ls -l test.txt
+<span class="em">ls: cannot access 'test.txt': No such file or directory</span></p>
     </div>
-    <div class="card">
-      <p class="tag">폴더 555 (w 없음)</p>
-      <h3>rm test.txt → 거부</h3>
-      <p class="mono" style="font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--red);">rm: cannot remove 'test.txt': Permission denied</p>
+    <div class="term" style="flex:1;gap:14px;">
+      <p class="bar">실습기록 원문 · 두 번째 시도</p>
+      <h3 style="font-size:30px;">폴더 /srv/practice <span class="mono" style="font-family:'JetBrains Mono',monospace;">555</span> → <span style="color:var(--red);">삭제 거부</span></h3>
+      <p class="code"><span class="who">vomefall6468$</span> echo hello > test.txt
+<span class="who">vomefall6468$</span> chmod 444 test.txt
+<span class="who">vomefall6468$</span> chmod 555 /srv/practice
+<span class="who">vomefall6468$</span> rm -f test.txt
+<span class="err">rm: cannot remove 'test.txt': Permission denied</span>
+<span class="who">vomefall6468$</span> ls -l test.txt
+-r--r--r-- 1 vomefall6468 vomefall6468 6 Dec 12 01:20 test.txt</p>
     </div>
   </div>
-  <div class="banner rise d2"><p>파일 삭제 = 폴더의 목록을 바꾸는 일 → 폴더의 w가 결정한다</p></div>
+  <div class="banner rise d2" style="margin-top:28px;"><p>파일은 둘 다 444 · 바뀐 건 폴더의 w뿐 → 삭제는 폴더의 w가 결정</p></div>
 </section>
 
 <section id="g3" class="light">
