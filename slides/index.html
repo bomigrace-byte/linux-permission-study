@@ -201,15 +201,28 @@ devteam:x:1003:<span class="em">devuser</span></p>
 
 <section id="g3group">
   <p class="eyebrow">GOAL 03 · 헷갈렸던 점</p>
-  <h2>그룹 칸은 <span class="hl">폴더에 적힌 그룹</span> 기준</h2>
-  <div class="rise d1" style="margin-top:56px;">
-    <table>
-      <tr><th>폴더</th><th>권한</th><th>폴더의 그룹</th><th>devuser가 받는 칸</th></tr>
-      <tr><td class="mono">/srv/practice</td><td class="mono">755</td><td class="mono">vomefall6468</td><td>기타 칸 <span class="mono">r-x</span> (만들기 불가)</td></tr>
-      <tr><td class="mono">/srv/practice/shared</td><td class="mono">770</td><td class="mono">devteam</td><td>그룹 칸 <span class="mono">rwx</span> (만들기 가능)</td></tr>
-    </table>
+  <h2>같은 <span class="hl">devuser</span>인데, 폴더마다 칸이 다르다</h2>
+  <div class="row rise d1" style="margin-top:28px;align-items:center;gap:20px;">
+    <p style="font-size:28px;font-weight:700;color:var(--paper);">devuser 소속:</p>
+    <div class="pill"><p class="mono" style="font-family:'JetBrains Mono',monospace;">devuser</p></div>
+    <div class="pill" style="border-color:var(--blue);"><p style="font-family:'JetBrains Mono',monospace;color:var(--blue);">devteam</p></div>
   </div>
-  <div class="banner rise d2"><p>내가 어떤 그룹에 속했는지가 아니라, 그 폴더의 그룹과 맞는지를 본다</p></div>
+  <div class="row rise d2" style="margin-top:28px;">
+    <div class="term" style="flex:1;gap:14px;">
+      <p class="bar">/srv/practice · 755 · 폴더 그룹 vomefall6468</p>
+      <h3 style="font-size:30px;">devteam과 다름 → <span style="color:var(--red);">기타 칸 r-x</span></h3>
+      <p class="code"><span class="who">devuser$</span> touch /srv/practice/bonus_dev.txt
+<span class="err">touch: cannot touch '/srv/practice/bonus_dev.txt': Permission denied</span></p>
+    </div>
+    <div class="term" style="flex:1;gap:14px;">
+      <p class="bar">/srv/practice/shared · 770 · 폴더 그룹 devteam</p>
+      <h3 style="font-size:30px;">devteam과 같음 → <span style="color:var(--green);">그룹 칸 rwx</span></h3>
+      <p class="code"><span class="who">devuser$</span> touch /srv/practice/shared/bonus_dev.txt
+<span class="who">devuser$</span> ls /srv/practice/shared
+<span class="em">bonus_dev.txt</span>  bonus_me.txt  memo.txt</p>
+    </div>
+  </div>
+  <div class="banner rise d3" style="margin-top:28px;"><p>그룹 칸은 "내 소속"이 아니라 "그 폴더의 그룹"과 맞아야 받는다</p></div>
 </section>
 
 <section id="g3why" class="light">
