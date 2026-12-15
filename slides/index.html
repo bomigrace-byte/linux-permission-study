@@ -274,7 +274,7 @@ Removing user devuser2 from group devteam
   <div class="row rise d1" style="margin-top:24px;">
     <div class="term" style="flex:1;">
       <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 4-1 파일 문제</p>
-      <p class="code"><span class="who">vomefall6468$</span> echo secret > read.txt
+      <p class="code" style="line-height:1.45;"><span class="who">vomefall6468$</span> echo secret > read.txt
 <span class="who">vomefall6468$</span> chmod 200 read.txt
 <span class="who">vomefall6468$</span> cat read.txt
 <span class="err">cat: read.txt: Permission denied</span>
@@ -284,7 +284,7 @@ Removing user devuser2 from group devteam
     </div>
     <div class="term" style="flex:1;">
       <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 4-3 폴더 문제</p>
-      <p class="code"><span class="who">vomefall6468$</span> mkdir box
+      <p class="code" style="line-height:1.45;"><span class="who">vomefall6468$</span> mkdir box
 <span class="who">vomefall6468$</span> echo hi > box/inside.txt
 <span class="who">vomefall6468$</span> chmod 600 box
 <span class="who">vomefall6468$</span> cat box/inside.txt
@@ -299,7 +299,7 @@ Removing user devuser2 from group devteam
     <div class="chip"><p>② ls -ld 폴더</p></div><p class="arrow">→</p>
     <div class="chip"><p>③ namei -l 경로 전체</p></div>
   </div>
-  <p class="rise d3" style="margin-top:20px;font-size:26px;">※ <span style="font-family:'JetBrains Mono',monospace;color:var(--paper);">cat</span> = 파일 내용을 화면에 보여 주기 → <b style="color:var(--paper);">읽기(r) 권한이 필요</b> · <span style="font-family:'JetBrains Mono',monospace;color:var(--paper);">chmod 200</span> = 소유자 -w- (r 없음)</p>
+  <p class="rise d3" style="margin-top:16px;font-size:24px;line-height:1.6;">※ <span style="font-family:'JetBrains Mono',monospace;color:var(--paper);">cat</span> = 파일 내용을 화면에 보여 주기 → <b style="color:var(--paper);">읽기(r) 권한이 필요</b> · <span style="font-family:'JetBrains Mono',monospace;color:var(--paper);">chmod 200</span> = 소유자 -w- (r 없음)<br>※ <span style="font-family:'JetBrains Mono',monospace;color:var(--paper);">namei -l 경로</span> = 경로의 폴더를 위에서부터 한 줄씩 권한과 함께 보여 줌 → 어디서 막혔는지 한 번에 확인</p>
 </section>
 
 <section id="g5" class="light">
@@ -309,7 +309,7 @@ Removing user devuser2 from group devteam
     <div class="col rise d1" style="flex:1.2;">
       <div class="term" style="flex:1;">
         <p class="bar">● ● ●&nbsp;&nbsp;실습기록 원문 · 5단계 프로세스</p>
-        <p class="code"><span class="who">vomefall6468$</span> sleep 300 &amp;
+        <p class="code" style="line-height:1.45;"><span class="who">vomefall6468$</span> sleep 300 &amp;
 [1] 12289
 <span class="cm"># (sudo -v 로 비밀번호 먼저 입력, 생략)</span>
 <span class="who">vomefall6468$</span> sudo sleep 300 &amp;
@@ -329,6 +329,7 @@ vomefall6468            12289 sleep
     </div>
   </div>
   <div class="banner rise d3" style="margin-top:24px;"><p>내 권한으로 안 되는 일에만, 그 명령 하나에만 sudo</p></div>
+  <p class="rise d3" style="margin-top:16px;font-size:24px;">※ <span style="font-family:'JetBrains Mono',monospace;color:var(--ink);font-weight:700;">sleep 300</span> = 300초 동안 기다리기만 하는 명령 (뒤에 &amp; 붙이면 뒤에서 실행) → 끄기 전까지 살아 있는 실험용 프로세스</p>
 </section>
 
 <section id="recap">
