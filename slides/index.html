@@ -355,6 +355,28 @@ vomefall6468            12289 sleep
   <div class="banner rise d3" style="margin-top:24px;padding:22px 40px;"><p style="font-size:28px;">sleep 끝남 (300초 다 지남 또는 중간에 kill) → 지켜보던 sudo(12298)도 스스로 끝남 → [2]+ Terminated</p></div>
 </section>
 
+<section id="g5end" class="light">
+  <p class="eyebrow">GOAL 05 · 프로세스와 sudo (sudo는 왜 같이 끝났나)</p>
+  <h2>sudo의 일 = <span class="hl">sleep을 root로 실행하고, 끝날 때까지 지켜보기</span></h2>
+  <style>#g5end .card{padding:22px 32px;gap:8px;}#g5end .card p:not(.tag){font-size:26px!important;line-height:1.5;}</style>
+  <div class="body" style="margin-top:32px;gap:40px;">
+    <div class="col rise d1" style="flex:1.15;gap:16px;">
+      <div class="card"><p class="tag">누가 기다리나</p><p style="font-size:28px;">300초를 직접 기다리는 건 <b>sleep(12302)</b>, sudo(12298)는 sleep이 살아 있는 동안만 같이 살아 있음</p></div>
+      <div class="card"><p class="tag">sleep이 끝나는 경우 2가지</p><p style="font-size:28px;">① 300초가 다 지남 → 자연스럽게 끝남<br>② 중간에 누가 kill → 일찍 끝남 <b>(이번 실습)</b></p></div>
+      <div class="card"><p class="tag">그 다음</p><p style="font-size:28px;">어느 쪽이든 sleep이 끝나면 sudo는 "내 일 끝났네" 하고 <b>스스로 종료</b></p></div>
+    </div>
+    <div class="col rise d2" style="flex:1;justify-content:center;gap:14px;">
+      <div class="term" style="padding:28px 36px;"><p class="code" style="line-height:1.5;"><span class="who">vomefall6468$</span> sudo sleep 300 &amp;
+<span class="cm"># sudo(12298) → sleep(12302) 띄우고 지켜봄</span>
+<span class="who">vomefall6468$</span> sudo kill 12302
+<span class="cm"># sleep(12302) 끝남 → 지켜보던 sudo(12298)도 끝남</span>
+[2]+  Terminated              sudo sleep 300</p></div>
+      <p style="font-size:22px;color:#6B7590;">※ 실습기록 원문 중 해당 줄만 (중간 줄 생략)</p>
+    </div>
+  </div>
+  <div class="banner rise d3" style="margin-top:24px;padding:20px 40px;"><p style="font-size:30px;">그래서 sleep만 kill했는데 sudo도 같이 사라진 것</p></div>
+</section>
+
 <section id="recap">
   <p class="eyebrow">RECAP</p>
   <h2>목표 5개, 한 줄로</h2>
