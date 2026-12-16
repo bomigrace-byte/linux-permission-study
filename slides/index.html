@@ -2,7 +2,7 @@
 <title>리눅스 권한 실습 동료평가 발표</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
 :root{--ink:#12172A;--ink2:#0A0E1A;--paper:#F4F1EA;--accent:#FF7A45;--accentDeep:#C2410C;--soft:#B9C3D6;--softDark:#4A5163;--green:#6FD39A;--blue:#7DB4FF;--red:#FF8A8A;}
-section{padding:128px;background:var(--ink);color:var(--paper);font-family:'Noto Sans KR',Arial,sans-serif;display:flex;flex-direction:column;}
+section{word-break:keep-all;overflow-wrap:break-word;padding:128px;background:var(--ink);color:var(--paper);font-family:'Noto Sans KR',Arial,sans-serif;display:flex;flex-direction:column;}
 section.light{background:var(--paper);color:var(--ink);}
 section.accent{background:var(--accent);color:var(--ink);}
 h1{font-size:96px;font-weight:900;line-height:1.15;margin:0;}
@@ -71,6 +71,8 @@ td.mono, span.mono{font-family:'JetBrains Mono','Courier New',monospace;}
 .term .cm{color:#6B7590;}
 .term .who{color:var(--green);}
 .term .who.g{color:#FFC56B;}
+
+.term p.code{word-break:normal;overflow-wrap:anywhere;}
 
 html,body{margin:0;height:100%;background:#05070D;overflow:hidden;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;}
