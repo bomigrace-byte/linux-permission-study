@@ -269,6 +269,32 @@ ls: cannot open directory '/srv/practice/shared': Permission denied
 - 그룹이 있으면 새 팀원이 와도 폴더 권한은 770 그대로 두고, `usermod -aG` 명령 하나로 끝난다.
 - 팀원이 10명, 100명으로 늘어나면 그룹 없이는 폴더 권한을 계속 바꿔야 하지만, 그룹이 있으면 그룹 명단만 관리하면 된다.
 
+### 권한을 좁혔을 때의 불편과 대안 비교
+
+실제로 겪은 불편 장면 (보너스 실습, 삭제 실험 2차):
+
+```
+devuser@DESKTOP-ATKAH7S:/srv/practice$ touch /srv/practice/bonus_dev.txt
+touch: cannot touch '/srv/practice/bonus_dev.txt': Permission denied
+```
+
+```
+vomefall6468$ chmod 555 /srv/practice
+# (중간 ls -ld 생략)
+vomefall6468$ rm -f test.txt
+rm: cannot remove 'test.txt': Permission denied
+```
+
+| 선택 | devuser(팀원) | guestuser(외부) | 판단 |
+|---|---|---|---|
+| practice 755 그대로 | 못 만듦 (불편) | 못 만듦 | 안전하지만 팀 작업 불편 |
+| practice 777로 열기 | 만들 수 있음 | **만들고 지울 수 있음** | 편하지만 위험 |
+| shared 770 따로 (지금) | 만들 수 있음 | 막힘 | 필요한 곳만 필요한 사람에게 |
+
+- **불편:** 권한을 좁히니 쓰고 만드는 게 불편했다. devuser는 팀원인데도 /srv/practice(755)에서는 기타 칸(r-x)이라 파일을 만들지 못했고(`touch: ... Permission denied`), 폴더를 555로 막았을 때는 소유자인 나도 내 파일을 지우지 못했다.
+- **777로 열면:** 불편을 없애려고 777로 다 열어 두면 누구나 접근해서 무슨 짓을 할지 몰라 보안이 취약하다. 팀원이 아닌 guestuser도 파일을 만들고 지울 수 있게 된다.
+- **그래서 지금 구조:** 나와 필요한 사람은 그룹(devteam)에 넣어서 권한을 주고, 필요 없는 사람은 접근을 막는다. 그래서 practice는 그대로 두고, 함께 쓸 곳만 770 공유 폴더(shared)로 따로 만들었다.
+
 ## 요구사항 5. 프로세스 실행 계정 확인
 
 ```
