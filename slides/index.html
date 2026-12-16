@@ -338,7 +338,8 @@ vomefall6468            12289 sleep
 <section id="g5num" class="light">
   <p class="eyebrow">GOAL 05 · 프로세스와 sudo (번호 정리)</p>
   <h2>번호가 <span class="hl">3개</span>, 무엇이 다를까</h2>
-  <div class="rise d1" style="margin-top:40px;">
+  <div class="rise d1" style="margin-top:28px;">
+    <style>#g5num td{padding:12px 24px;}#g5num th{padding:12px 24px;}#g5num .card{padding:26px 32px;gap:10px;}</style>
     <table>
       <tr><th style="width:16%;">번호</th><th style="width:22%;">주인</th><th>무엇</th><th style="width:26%;">어디서 보임</th></tr>
       <tr><td class="mono">12289</td><td class="mono">vomefall6468</td><td>그냥 띄운 sleep (sudo 없음 → 1개만 생김)</td><td class="mono">[1] 12289 · ps</td></tr>
@@ -346,11 +347,12 @@ vomefall6468            12289 sleep
       <tr><td class="mono"><b>12302</b></td><td class="mono"><b>root</b></td><td>sudo가 root 이름으로 띄운 진짜 sleep</td><td>ps에서만</td></tr>
     </table>
   </div>
-  <div class="body rise d2" style="margin-top:36px;gap:32px;">
+  <div class="body rise d2" style="margin-top:28px;gap:28px;flex:none;">
     <div class="card" style="flex:1;"><p class="tag">왜 2개?</p><h3 style="font-size:30px;">sudo도 하나의 프로그램</h3><p>내가 sudo(12298) 실행 → sudo가 root로 sleep(12302)을 새로 띄움</p></div>
     <div class="card" style="flex:1;"><p class="tag">[1], [2]는?</p><h3 style="font-size:30px;">터미널이 붙인 작업 순번</h3><p>PID 아님 · [2] = <span class="mono">sudo sleep 300</span> 작업 전체 (번호는 sudo의 12298)</p></div>
-    <div class="card" style="flex:1;"><p class="tag">마지막 줄 [2]+ Terminated</p><h3 style="font-size:30px;">12302 끄면 sudo도 같이 끝남</h3><p>"[2]번 작업(<span class="mono">sudo sleep 300</span>) 끝났어"라는 알림</p></div>
+    <div class="card" style="flex:1;"><p class="tag">마지막 줄 [2]+ Terminated</p><h3 style="font-size:30px;">sudo는 끈 적 없는데 왜 끝났나</h3><p>sudo의 일 = sleep을 root로 실행하고 <b>끝날 때까지 지켜보기</b> → sleep이 끝나면 스스로 종료</p></div>
   </div>
+  <div class="banner rise d3" style="margin-top:24px;padding:22px 40px;"><p style="font-size:28px;">sleep 끝남 (300초 다 지남 또는 중간에 kill) → 지켜보던 sudo(12298)도 스스로 끝남 → [2]+ Terminated</p></div>
 </section>
 
 <section id="recap">
