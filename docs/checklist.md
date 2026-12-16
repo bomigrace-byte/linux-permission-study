@@ -131,7 +131,39 @@ drwxr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 12 01:30 /srv/practice
 
 ### 두 시도의 결과가 달랐던 이유
 
-두 번 다 파일 권한은 444로 같았다. 폴더가 755일 때는 파일이 지워졌고, 폴더를 555로 바꾼 뒤에는 rm이 Permission denied로 거부됐다. 차이는 디렉터리 소유자의 쓰기(w) 권한이 빠졌다는 점뿐이었다. 파일을 지우는 건 폴더의 목록표를 고치는 것이므로, 파일 삭제 가능 여부는 파일 권한이 아니라 폴더의 w 권한이 결정한다. 첫 번째 시도의 write-protected 질문은 확인만 했을 뿐 삭제를 막지는 않았다.
+두 번 다 파일 권한은 444로 같았다. 폴더가 755일 때는 파일이 지워졌고, 폴더를 555로 바꾼 뒤에는 rm이 Permission denied로 거부됐다. 차이는 디렉터리 소유자의 쓰기(w) 권한이 빠졌다는 점뿐이었다. 파일을 지우는 건 폴더의 목록표를 고치는 것이므로, 파일 삭제 가능 여부는 파일 권한이 아니라 폴더의 권한(w와 x)이 결정한다. 첫 번째 시도의 write-protected 질문은 확인만 했을 뿐 삭제를 막지는 않았다.
+
+### 보강 (2026-12-16): 폴더의 w와 x가 둘 다 필요한지
+
+```
+vomefall6468@DESKTOP-ATKAH7S:/srv/practice$ mkdir deltest
+# 파일은 매번 444, 폴더(deltest) 권한만 바꿔 rm -f → 확인은 폴더를 755로 되돌린 뒤 ls -l
+== 755 ==
+drwxr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 16 23:01 deltest
+total 0
+== 355 ==
+d-wxr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 16 23:01 deltest
+total 0
+== 555 ==
+dr-xr-xr-x 2 vomefall6468 vomefall6468 4096 Dec 16 23:01 deltest
+rm: cannot remove 'deltest/t.txt': Permission denied
+total 4
+-r--r--r-- 1 vomefall6468 vomefall6468 6 Dec 16 23:01 t.txt
+== 655 ==
+drw-r-xr-x 2 vomefall6468 vomefall6468 4096 Dec 16 23:01 deltest
+rm: cannot remove 'deltest/t.txt': Permission denied
+total 4
+-r--r--r-- 1 vomefall6468 vomefall6468 6 Dec 16 23:01 t.txt
+```
+
+| 폴더 | 소유자 칸 | 결과 |
+|---|---|---|
+| 755 | rwx | 삭제됨 |
+| 355 | -wx | 삭제됨 (r 없어도) |
+| 555 | r-x | 거부 (w 없음) |
+| 655 | rw- | 거부 (x 없음) |
+
+355는 소유자에게 쓰기(w)와 접근(x) 권한이 있어서 삭제할 수 있었다. 읽기(r)가 없어도 지워졌으니 r은 상관없다. 655는 읽기·쓰기 권한만 있고 접근(x) 권한이 없어서, 삭제하려고 폴더 안에 접근할 수 없었다. 555는 접근은 되지만 쓰기(w)가 없어서 거부됐다. 444는 폴더가 아니라 폴더 안 파일의 권한이라 상관없었다. 즉 파일 삭제는 그 파일이 든 폴더에 w와 x가 둘 다 있어야 가능하다.
 
 ### rwx 권한 대응표
 
