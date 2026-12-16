@@ -322,7 +322,8 @@ vomefall6468            12289 sleep
 <span class="who">vomefall6468$</span> kill 12302
 <span class="err">-bash: kill: (12302) - Operation not permitted</span>
 <span class="who">vomefall6468$</span> sudo kill 12302
-[2]+  Terminated              sudo sleep 300</p>
+[2]+  Terminated              sudo sleep 300
+<span class="cm"># [2] = 작업 순번 → 번호 정리는 다음 장</span></p>
       </div>
     </div>
     <div class="col rise d2" style="justify-content:center;gap:24px;">
@@ -332,6 +333,24 @@ vomefall6468            12289 sleep
   </div>
   <div class="banner rise d3" style="margin-top:24px;"><p>내 권한으로 안 되는 일에만, 그 명령 하나에만 sudo</p></div>
   <p class="rise d3" style="margin-top:16px;font-size:24px;">※ <span style="font-family:'JetBrains Mono',monospace;color:var(--ink);font-weight:700;">sleep 300</span> = 300초 동안 기다리기만 하는 명령 (뒤에 &amp; 붙이면 뒤에서 실행) → 끄기 전까지 살아 있는 실험용 프로세스</p>
+</section>
+
+<section id="g5num" class="light">
+  <p class="eyebrow">GOAL 05 · 프로세스와 sudo (번호 정리)</p>
+  <h2>번호가 <span class="hl">3개</span>, 무엇이 다를까</h2>
+  <div class="rise d1" style="margin-top:40px;">
+    <table>
+      <tr><th style="width:16%;">번호</th><th style="width:22%;">주인</th><th>무엇</th><th style="width:26%;">어디서 보임</th></tr>
+      <tr><td class="mono">12289</td><td class="mono">vomefall6468</td><td>그냥 띄운 sleep (sudo 없음 → 1개만 생김)</td><td class="mono">[1] 12289 · ps</td></tr>
+      <tr><td class="mono">12298</td><td class="mono">vomefall6468</td><td>sudo 자신 (대리인)</td><td class="mono">[2] 12298</td></tr>
+      <tr><td class="mono"><b>12302</b></td><td class="mono"><b>root</b></td><td>sudo가 root 이름으로 띄운 진짜 sleep</td><td>ps에서만</td></tr>
+    </table>
+  </div>
+  <div class="body rise d2" style="margin-top:36px;gap:32px;">
+    <div class="card" style="flex:1;"><p class="tag">왜 2개?</p><h3 style="font-size:30px;">sudo도 하나의 프로그램</h3><p>내가 sudo(12298) 실행 → sudo가 root로 sleep(12302)을 새로 띄움</p></div>
+    <div class="card" style="flex:1;"><p class="tag">[1], [2]는?</p><h3 style="font-size:30px;">터미널이 붙인 작업 순번</h3><p>PID 아님 · [2] = <span class="mono">sudo sleep 300</span> 작업 전체 (번호는 sudo의 12298)</p></div>
+    <div class="card" style="flex:1;"><p class="tag">마지막 줄 [2]+ Terminated</p><h3 style="font-size:30px;">12302 끄면 sudo도 같이 끝남</h3><p>"[2]번 작업(<span class="mono">sudo sleep 300</span>) 끝났어"라는 알림</p></div>
+  </div>
 </section>
 
 <section id="recap">
