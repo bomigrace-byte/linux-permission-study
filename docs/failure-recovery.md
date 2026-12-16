@@ -107,6 +107,18 @@ $ chmod 755 box
 
 Permission denied가 나오면 ls -l로 파일 권한을 보고, 문제없으면 ls -ld나 namei -l로 위쪽 폴더를 본다.
 
+번호 순서로 정리하면 (같은 `Permission denied`라도 이 순서로 원인을 좁힌다):
+
+1. **누가 실행했나 확인** · `whoami`, `id` → 어떤 계정이고 어떤 그룹에 속했는지
+2. **그 계정이 어느 칸인지 보고 그 칸의 rwx 확인** · `ls -l 파일` → 소유자? 그룹? 기타? (처음 맞는 칸 하나만 적용)
+3. **파일 칸에 문제없으면 위쪽 폴더 확인** · `namei -l 경로` → x가 빠진 폴더 찾기
+
+| 단계 | 명령 | 이 미션에서 찾은 원인 |
+|---|---|---|
+| 1 | `id devuser`, `id guestuser` | guestuser는 devteam이 아님 → shared(770)에서 기타 칸 0 |
+| 2 | `ls -l read.txt` | 읽기 거부: 파일 소유자 칸에 r 없음 (`chmod 200`) |
+| 3 | `namei -l /srv/practice/box/inside.txt` | 진입 거부: box 줄만 `drw-------` (x 없음) |
+
 ### 권한 검사는 처음 맞는 부류 하나에서 끝남
 
 read.txt 권한을 바꿔 가며 소유자 계정으로 읽어 본 결과:
