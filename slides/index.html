@@ -194,7 +194,8 @@ rm: remove write-protected regular file 'test.txt'? y
 -r--r--r-- 1 vomefall6468 vomefall6468 6 Dec 12 01:20 test.txt</p>
     </div>
   </div>
-  <div class="banner rise d2" style="margin-top:20px;"><p>파일은 둘 다 444 · 바뀐 건 폴더의 w뿐 → 삭제는 폴더의 w가 결정</p></div>
+  <div class="banner rise d2" style="margin-top:20px;"><p>파일은 둘 다 444 · 바뀐 건 폴더의 w뿐 → 삭제는 폴더 권한이 결정</p></div>
+  <p class="rise d3" style="margin-top:14px;font-size:24px;">※ 보강 실험(폴더만 바꿈): 355(-wx) 삭제됨 · 655(rw-) 거부 → 삭제엔 폴더의 <b>w와 x 둘 다</b> 필요, r은 상관없음</p>
 </section>
 
 <section id="g3" class="light">
